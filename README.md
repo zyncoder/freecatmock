@@ -1,0 +1,57 @@
+# Free CAT mock tests
+
+Take past CAT papers as timed mock tests in the browser, with the official answer keys, a sectional score, a full answer review and an estimated percentile.
+
+## Papers
+
+| Paper | Questions | Time per section |
+|---|---|---|
+| CAT 2020 · Slot 2 | 76 | 40 min |
+| CAT 2020 · Slot 3 | 76 | 40 min |
+| CAT 2019 · Slot 1 | 100 | 60 min |
+| CAT 2019 · Slot 2 | 100 | 60 min |
+| CAT 2017 · Slot 1 | 100 | 60 min |
+| CAT 2017 · Slot 2 | 100 | 60 min |
+| CAT 2019 · Slot 1 (CATKing PDF) | 100 | 60 min |
+
+Answer keys come from the official IIM response sheets. The CATKing copy of 2019 Slot 1 has its Q85 answer corrected to match the official key.
+
+## Features
+
+- **Exam mode:** per-section timer, sections in order, no going back to a finished section.
+- **Practice mode:** no timer, free navigation.
+- Question palette (answered / not answered / not visited / marked for review), mark-for-review, clear response.
+- Type-in (TITA) questions with no negative marking; +3 / −1 for multiple choice.
+- Results with sectional breakdown, accuracy and a filterable answer review.
+- **Estimated percentile** on every result, plus a standalone calculator at `/percentile`.
+- Progress saved in the browser (`localStorage`), so an attempt can be resumed.
+
+### About the percentile
+
+IIM does not publish a marks-to-percentile table, and real percentiles come from normalised scaled scores across slots. The estimate in `lib/percentile.ts` interpolates between figures compiled from coaching-institute analyses (Career Launcher, Getmyuni, iQuanta, Careers360, HitBullseye). Published data covers roughly the 90th–99.9th percentile; values below that are a rough extrapolation and are labelled as such in the app.
+
+## Develop
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static export to ./out
+```
+
+The site is a fully static export (`output: 'export'`). To serve it from a sub-path, set `NEXT_PUBLIC_BASE_PATH`, e.g. `NEXT_PUBLIC_BASE_PATH=/freecatmock npm run build`.
+
+## Deploy
+
+`.github/workflows/pages.yml` builds and deploys to GitHub Pages on every push to `main`. Enable it once under **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+## Layout
+
+```
+app/                 routes: / (papers), /test/[id], /percentile
+components/          TestApp (exam UI), PercentileCard, Calculator, PaperList, Nav
+lib/                 types, paper list, scoring, storage, percentile model
+public/papers/*.json question data (stems/options as light HTML)
+public/img/<paper>/  cropped figures, tables and math from the source PDFs
+```
+
+Question text was extracted from the source PDFs (OCR for the image-only 2017 papers), so small typos may remain. Charts, tables and math are shown as images cropped from the originals.
