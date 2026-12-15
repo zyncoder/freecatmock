@@ -42,7 +42,28 @@ The site is a fully static export (`output: 'export'`). To serve it from a sub-p
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds and deploys to GitHub Pages on every push to `main`. Enable it once under **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The build is a fully static site in `./out`, so it can go on Cloudflare Workers, Cloudflare Pages or GitHub Pages.
+
+### Cloudflare Workers (recommended)
+
+`wrangler.jsonc` serves `./out` as static assets with a 404 page and trailing-slash handling.
+
+- **From the dashboard (auto-deploys on push):** Workers & Pages → Create → Import a repository → pick `freecatmock`.
+  Build command `npm run build`, deploy command `npx wrangler deploy`.
+- **From your laptop:** `npx wrangler login`, then `npm run deploy`.
+- **Local preview on the Workers runtime:** `npm run preview` (http://localhost:8787).
+
+### Cloudflare Pages
+
+- **From the dashboard:** Workers & Pages → Create → Pages → Connect to Git → pick the repo.
+  Framework preset **None**, build command `npm run build`, build output directory `out`, environment variable `NODE_VERSION=22`.
+- **From your laptop:** `npm run deploy:pages`.
+
+`public/_headers` sets long-lived caching for `/_next/static/*` and images on both Workers and Pages.
+
+### GitHub Pages
+
+`.github/workflows/pages.yml` builds and deploys on every push to `main`. Enable it once under **Settings → Pages → Build and deployment → Source: GitHub Actions**, or delete the workflow if you only use Cloudflare.
 
 ## Layout
 
