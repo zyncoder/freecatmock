@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Nav from '@/components/Nav';
 import QuestionCard from '@/components/QuestionCard';
 import { Lesson, LESSON_TOC, REASONING } from '@/components/VarcLessons';
 import { TOPICS, topicBySlug } from '@/lib/varc';
@@ -62,7 +61,6 @@ export default async function VarcTopicPage({ params }: { params: Promise<{ slug
 
   return (
     <main className="page">
-      <Nav on="varc" />
       <p className="crumbs"><Link href="/">Home</Link> › <Link href="/varc/">CAT VARC preparation</Link> › {t.title}</p>
       <h1>{t.title} for CAT</h1>
       <p className="sub">{t.description}</p>

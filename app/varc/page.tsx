@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Nav from '@/components/Nav';
 import Faq from '@/components/Faq';
 import { TOPICS } from '@/lib/varc';
 import { rcPassages, varcPattern, varcQuestions } from '@/lib/varc-server';
@@ -31,7 +30,6 @@ export default function VarcHub() {
 
   return (
     <main className="page">
-      <Nav on="varc" />
       <p className="crumbs"><Link href="/">Home</Link> › CAT VARC preparation</p>
       <h1>CAT VARC Preparation: Pattern, Strategy and Past Questions</h1>
       <p className="sub">

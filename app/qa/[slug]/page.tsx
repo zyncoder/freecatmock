@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Nav from '@/components/Nav';
 import QaNodes from '@/components/QaNodes';
 import PracticeSets from '@/components/PracticeSets';
 import { CHAPTERS, chapterBySlug, plainText, slugify } from '@/lib/qa';
@@ -56,7 +55,6 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
   };
   return (
     <main className="page">
-      <Nav on="qa" />
       <p className="crumbs"><Link href="/">Home</Link> › <Link href="/qa/">CAT QA preparation</Link> › {meta.title}</p>
       <p className="note" style={{ margin: '0 0 4px' }}>{label}</p>
       <h1>{meta.title} for CAT</h1>

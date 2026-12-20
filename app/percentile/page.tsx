@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Nav from '@/components/Nav';
 import Calculator from '@/components/Calculator';
 import Faq from '@/components/Faq';
 import PercentileTable from '@/components/PercentileTable';
@@ -25,7 +24,6 @@ const FAQ: [string, string][] = [
 export default function PercentilePage() {
   return (
     <main className="page">
-      <Nav on="percentile" />
       <h1>CAT Percentile Calculator</h1>
       <p className="sub">Convert a raw CAT score into an estimated percentile using previous years&apos; score vs percentile data. Every mock test on this site also shows this estimate on its result page.</p>
       <Calculator />

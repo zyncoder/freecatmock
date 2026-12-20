@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import Sidebar from '@/components/Sidebar';
 import { SITE_NAME, SITE_URL, abs } from '@/lib/site';
 import { jsonLd } from '@/lib/seo';
 
@@ -22,7 +24,12 @@ export const metadata: Metadata = {
   },
   category: 'education',
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#1f4e8c' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#eef1fb' }, { media: '(prefers-color-scheme: dark)', color: '#0b1120' }] };
+
+const font = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
+
+// set the theme before first paint, from the saved choice or the system setting
+const themeInit = `try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}`;
 
 const site = {
   '@context': 'https://schema.org',
@@ -34,9 +41,15 @@ const site = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={font.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
       <body>
-        {children}
+        <div className="shell">
+          <Sidebar />
+          <div className="content">{children}</div>
+        </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(site)} />
       </body>
     </html>
