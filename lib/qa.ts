@@ -1,6 +1,7 @@
 import 'server-only';
 import fs from 'node:fs';
 import path from 'node:path';
+import { QA_REFS } from './qa-refs';
 
 export type QNode =
   | { t: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'li' | 'oli' | 'label'; html: string }
@@ -30,14 +31,14 @@ export const CHAPTERS: { slug: string; num: number; title: string; seoTitle: str
     seoTitle: 'CAT Percentages: Concepts, Shortcuts, Traps & 30 Practice Questions',
     description: 'Learn percentages for CAT QA from zero: multiplying factors, successive change, base change, price-consumption, with solved examples, 30 practice questions and actual CAT questions.',
     keywords: ['CAT percentages', 'percentage questions for CAT', 'successive percentage change', 'percentage shortcuts', 'CAT quant percentages'],
-    real: ['2019-s1:67', '2019-s1:69', '2019-s1:82', '2019-s2:72', '2019-s2:91', '2019-s2:94', '2019-s2:100', '2020-s2:70', '2020-s3:72', '2017-s1:67', '2017-s1:71', '2017-s1:75', '2017-s2:71', '2017-s2:76'],
+    real: QA_REFS.percentages,
   },
   {
     slug: 'profit-loss-discount', num: 2, title: 'Profit, Loss & Discount',
     seoTitle: 'CAT Profit, Loss & Discount: Formulas, Tricks & Practice Questions',
     description: 'Profit, loss and discount for CAT QA: CP, MP and SP chains, successive discounts, the same-SP trap, false weights, with solved examples, 30 practice questions and actual CAT questions.',
     keywords: ['CAT profit and loss', 'profit loss discount questions', 'successive discount formula', 'false weight questions', 'CAT quant arithmetic'],
-    real: ['2019-s1:71', '2019-s2:68', '2019-s2:81', '2020-s2:52', '2020-s3:64', '2017-s1:72', '2017-s1:77', '2017-s1:78', '2017-s2:73', '2017-s2:75'],
+    real: QA_REFS['profit-loss-discount'],
   },
 ];
 

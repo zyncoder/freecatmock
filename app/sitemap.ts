@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs('/percentile/'), lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: abs('/varc/'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     ...TOPICS.map(t => ({ url: abs(`/varc/${t.slug}/`), lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    { url: abs('/dilr/'), lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: abs('/qa/'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     ...CHAPTERS.map(c => ({ url: abs(`/qa/${c.slug}/`), lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...papers.map(p => ({ url: abs(`/papers/${p.id}/`), lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 })),

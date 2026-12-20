@@ -16,3 +16,4 @@ export const IconArrow = ({ size = 16 }: { size?: number }) => <S size={size}><p
 export const IconCalendar = ({ size = 16 }: { size?: number }) => <S size={size}><rect x="4" y="5" width="16" height="15" rx="2.5" /><path d="M8 3v4M16 3v4M4 10h16" /></S>;
 export const IconClock = ({ size = 16 }: { size?: number }) => <S size={size}><circle cx="12" cy="12" r="8" /><path d="M12 8v4l2.5 1.5" /></S>;
 export const IconList = ({ size = 16 }: { size?: number }) => <S size={size}><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" /></S>;
+export const IconGrid = () => <S><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><path d="M13 16.5h7M16.5 13v7" /></S>;

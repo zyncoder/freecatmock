@@ -5,6 +5,8 @@ import { PAPERS, YEAR_INFO, type PaperMeta } from '@/lib/papers';
 import { loadAttempt } from '@/lib/storage';
 import { estimatePercentile } from '@/lib/percentile';
 import type { Attempt } from '@/lib/types';
+import { useProgress } from './useProgress';
+import { topicStats } from '@/lib/progress';
 import { IconArrow, IconBook, IconCalendar, IconChart, IconClock, IconList, IconTimer } from './Icons';
 
 type Row = { p: PaperMeta; a: Attempt | null; answered: number; max: number; pct?: number };
@@ -37,8 +39,10 @@ function useRows(): Row[] {
   return rows;
 }
 
-export default function Dashboard() {
+export default function Dashboard({ middle }: { middle?: React.ReactNode }) {
   const rows = useRows();
+  const prog_ = useProgress();
+  const allAnswered = prog_ ? Object.values(topicStats(prog_)).reduce((n, x) => n + x.n, 0) : 0;
   const done = rows.filter(r => state(r) === 'done');
   const prog = rows.filter(r => state(r) === 'prog');
   const answered = rows.reduce((s, r) => s + r.answered, 0);
@@ -50,7 +54,7 @@ export default function Dashboard() {
     <>
       <div className="grid g-stats" style={{ marginBottom: 18 }}>
         <Stat icon={<IconTimer />} bg="var(--lav)" v={`${done.length}`} l={`of ${PAPERS.length} mocks finished`} />
-        <Stat icon={<IconList />} bg="var(--sky)" v={answered.toLocaleString('en-IN')} l="questions answered" />
+        <Stat icon={<IconList />} bg="var(--sky)" v={allAnswered.toLocaleString('en-IN')} l="questions answered (mocks + practice)" />
         <Stat icon={<IconChart />} bg="var(--mint)" v={best ? `${best.a!.score}` : '—'} l={best ? `best score · ${short(best.p)}` : 'best score'} />
         <Stat icon={<IconBook />} bg="var(--peach)" v={best ? estimatePercentile(best.p.year, best.a!.score!).label : '—'} l="best percentile (est.)" />
       </div>
@@ -93,7 +97,7 @@ export default function Dashboard() {
             <div><span><i style={{ background: 'var(--bar)' }} />Not started</span><b>{rows.length - done.length - prog.length}</b></div>
           </div>
           <div style={{ marginTop: 18 }}>
-            <div className="mtext"><span>Questions answered</span><span>{answered} / {totalQ}</span></div>
+            <div className="mtext"><span>Answered in full mocks</span><span>{answered} / {totalQ}</span></div>
             <div className="meter green" style={{ marginTop: 6, background: 'var(--bar)' }}><i style={{ width: `${(answered / totalQ) * 100}%` }} /></div>
           </div>
           {next && (
@@ -103,6 +107,8 @@ export default function Dashboard() {
           )}
         </section>
       </div>
+
+      {middle}
 
       <section className="card" id="papers" style={{ marginBottom: 18 }}>
         <div className="chead"><div><h2>Choose a paper</h2><p>Actual CAT papers with official answer keys. Your progress is saved in this browser.</p></div></div>

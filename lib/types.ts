@@ -29,4 +29,6 @@ export type Attempt = {
   ended?: number;
   finished: boolean;
   score?: number;
+  only?: number; // single-section attempt: the section index
+  logged?: boolean; // results written to the progress record
 };

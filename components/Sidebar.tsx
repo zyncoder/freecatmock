@@ -4,13 +4,14 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
-import { IconBook, IconCalc, IconChart, IconHome, IconMenu, IconText } from './Icons';
+import { IconBook, IconCalc, IconChart, IconGrid, IconHome, IconMenu, IconText } from './Icons';
 import { BASE } from '@/lib/papers';
 
 const ITEMS = [
-  { href: '/', label: 'Dashboard', icon: <IconHome />, match: (p: string) => p === '/' || p.startsWith('/test/') },
-  { href: '/papers/', label: 'Papers & answers', icon: <IconBook />, match: (p: string) => p.startsWith('/papers') },
+  { href: '/', label: 'Dashboard', icon: <IconHome />, match: (p: string) => p === '/' },
+  { href: '/papers/', label: 'Papers', icon: <IconBook />, match: (p: string) => p.startsWith('/papers') || p.startsWith('/test/') },
   { href: '/varc/', label: 'VARC prep', icon: <IconText />, match: (p: string) => p.startsWith('/varc') },
+  { href: '/dilr/', label: 'DILR prep', icon: <IconGrid />, match: (p: string) => p.startsWith('/dilr') },
   { href: '/qa/', label: 'QA prep', icon: <IconCalc />, match: (p: string) => p.startsWith('/qa') },
   { href: '/percentile/', label: 'Percentile', icon: <IconChart />, match: (p: string) => p.startsWith('/percentile') },
 ];

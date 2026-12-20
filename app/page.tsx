@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Dashboard, { Greeting } from '@/components/Dashboard';
+import { Activity, GoalCard, Mastery, NextUp } from '@/components/PathPanel';
 import { IconArrow } from '@/components/Icons';
 import { TOPICS } from '@/lib/varc';
 import { CHAPTERS } from '@/lib/qa';
@@ -25,7 +26,8 @@ export default function Home() {
   const modules = [
     { href: '/varc/', name: 'VARC preparation', sub: 'Reading comprehension, para jumbles, summary, odd one out', what: `${TOPICS.length} guides`, extra: `${varcCount} past questions` },
     { href: '/qa/', name: 'QA preparation', sub: 'Quant from zero: concepts, shortcuts, traps, graded practice', what: `${CHAPTERS.length} chapters`, extra: '30 practice questions each' },
-    { href: '/papers/', name: 'Question papers & answers', sub: 'Every question with the official answer, section by section', what: `${official.length} papers`, extra: `${paperQ} questions` },
+    { href: '/dilr/', name: 'DILR preparation', sub: 'Set types, choosing sets, a solving method, every past set', what: 'Guide', extra: 'all past DILR sets' },
+    { href: '/papers/', name: 'Question papers & answers', sub: 'Answer every question and check it against the official key', what: `${official.length} papers`, extra: `${paperQ} questions` },
     { href: '/percentile/', name: 'Percentile calculator', sub: 'Score vs percentile for CAT 2017, 2019 and 2020', what: '3 years', extra: 'sectional 99th cut-offs' },
   ];
   return (
@@ -42,7 +44,17 @@ export default function Home() {
         <Link className="btn primary" href="#papers">Choose a paper</Link>
       </div>
 
-      <Dashboard />
+      <div className="grid g-main" style={{ marginBottom: 18 }}>
+        <NextUp />
+        <GoalCard />
+      </div>
+
+      <Dashboard middle={
+        <div className="grid g-main" style={{ marginBottom: 18 }}>
+          <Mastery />
+          <Activity />
+        </div>
+      } />
 
       <div className="grid g-main" style={{ marginBottom: 18 }}>
         <section className="card">
@@ -99,7 +111,7 @@ export default function Home() {
             <li>Marking: +3 correct, −1 wrong multiple-choice, 0 wrong type-in answer.</li>
             <li>Progress is saved in this browser, so you can close the tab and resume.</li>
           </ul>
-          <p className="note" style={{ marginTop: 12 }}>New to the sections? Start with <Link href="/varc/">VARC preparation</Link> or <Link href="/qa/">QA preparation from zero</Link>.</p>
+          <p className="note" style={{ marginTop: 12 }}>New to the sections? Start with <Link href="/varc/">VARC</Link>, <Link href="/dilr/">DILR</Link> or <Link href="/qa/">QA preparation</Link>.</p>
         </section>
       </div>
 

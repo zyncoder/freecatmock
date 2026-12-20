@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import QuestionCard from '@/components/QuestionCard';
+import LessonHeader from '@/components/LessonHeader';
+import LessonFooter from '@/components/LessonFooter';
+import { qid } from '@/lib/topics';
 import { Lesson, LESSON_TOC, REASONING } from '@/components/VarcLessons';
 import { TOPICS, topicBySlug } from '@/lib/varc';
 import { paper, rcPassages, varcQuestions, VARC_PAPERS } from '@/lib/varc-server';
@@ -64,6 +67,8 @@ export default async function VarcTopicPage({ params }: { params: Promise<{ slug
       <p className="crumbs"><Link href="/">Home</Link> › <Link href="/varc/">CAT VARC preparation</Link> › {t.title}</p>
       <h1>{t.title} for CAT</h1>
       <p className="sub">{t.description}</p>
+      <LessonHeader path={`/varc/${t.slug}/`} title={`${t.title} for CAT`} topic={t.kind} mins={t.kind === 'rc' ? 15 : 10}
+        practice={t.kind === 'rc' ? `${total} past passages` : `${total} past questions to answer`} />
 
       <nav className="card" aria-label="On this page">
         <h2 style={{ fontSize: 16 }}>On this page</h2>
@@ -84,6 +89,8 @@ export default async function VarcTopicPage({ params }: { params: Promise<{ slug
           <p className="note">Try it first, then open the reasoning.</p>
           <QuestionCard
             q={ex.q}
+            id={qid(ex.id, ex.q.n)}
+            topic={t.kind}
             alt={`${shortTitle(paperMeta(ex.id)!)} VARC question ${ex.q.n}`}
             heading={<>{shortTitle(paperMeta(ex.id)!)} · Question {ex.q.n}</>}
             reasoning={REASONING[t.kind]}
@@ -95,7 +102,7 @@ export default async function VarcTopicPage({ params }: { params: Promise<{ slug
       {t.kind === 'rc' ? (
         <section className="card" id="actual-cat-questions">
           <h2>All past CAT RC passages with answers</h2>
-          <p className="note">Each passage opens in its paper with its questions and the official answers. Time yourself: about 9 minutes for a 5-question passage.</p>
+          <p className="note">Each passage opens in its paper, where you can answer its questions and check them against the official key. Time yourself: about 9 minutes for a 5-question passage.</p>
           {VARC_PAPERS.map(p => {
             const list = passages.filter(x => x.id === p.id);
             return (
@@ -120,7 +127,7 @@ export default async function VarcTopicPage({ params }: { params: Promise<{ slug
           {qs.map(({ id, q }) => {
             const st = shortTitle(paperMeta(id)!);
             return (
-              <QuestionCard key={`${id}:${q.n}`} q={q} alt={`${st} VARC question ${q.n}`}
+              <QuestionCard key={`${id}:${q.n}`} q={q} id={qid(id, q.n)} topic={t.kind} alt={`${st} VARC question ${q.n}`}
                 heading={<>{st} · Question {q.n}</>}
                 source={{ href: `/papers/${id}/#q${q.n}`, label: `See it in the ${st} paper` }} />
             );
@@ -128,11 +135,9 @@ export default async function VarcTopicPage({ params }: { params: Promise<{ slug
         </section>
       )}
 
-      <div className="cta">
-        {prev && <Link className="btn" href={`/varc/${prev.slug}/`}>← {prev.title}</Link>}
-        {next && <Link className="btn primary" href={`/varc/${next.slug}/`}>Next: {next.title} →</Link>}
-        <Link className="btn" href="/varc/">VARC overview</Link>
-      </div>
+      <LessonFooter section="varc" hub={{ href: '/varc/', title: 'VARC overview' }}
+        prev={prev && { href: `/varc/${prev.slug}/`, title: prev.title }}
+        next={next ? { href: `/varc/${next.slug}/`, title: next.title } : { href: '/dilr/', title: 'DILR guide' }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(resource)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([['Home', '/'], ['CAT VARC preparation', '/varc/'], [t.title, `/varc/${t.slug}/`]], abs))} />
     </main>
