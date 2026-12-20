@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Nav from '@/components/Nav';
 import { PAPERS, YEAR_INFO, paperMeta } from '@/lib/papers';
 import { breadcrumbs, canonicalPaperId, jsonLd, pageMeta, shortTitle } from '@/lib/seo';
 import { readPaper } from '@/lib/server-papers';
@@ -53,7 +52,6 @@ export default async function PaperAnswers({ params }: { params: Promise<{ id: s
 
   return (
     <main className="page">
-      <Nav on="answers" />
       <p className="crumbs"><Link href="/">Home</Link> › <Link href="/papers/">Question papers</Link> › {t}</p>
       <h1>{t} Question Paper with Answers</h1>
       <p className="sub">

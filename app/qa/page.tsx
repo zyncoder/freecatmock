@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Nav from '@/components/Nav';
 import QaNodes from '@/components/QaNodes';
 import Faq from '@/components/Faq';
 import { book, CHAPTERS } from '@/lib/qa';
@@ -25,7 +24,6 @@ export default function QaHub() {
   const nodes = [...book.front, ...book.blueprint].filter(n => !(n.t === 'h1' && /How To Use This Book/i.test(n.html)));
   return (
     <main className="page">
-      <Nav on="qa" />
       <p className="crumbs"><Link href="/">Home</Link> › CAT QA preparation</p>
       <h1>CAT Quant (QA) Preparation From Zero</h1>
       <p className="sub">A complete beginner&apos;s path through CAT Quantitative Aptitude: what the section looks like, which topics matter most, the order to study them in, and chapter-by-chapter lessons with graded practice.</p>

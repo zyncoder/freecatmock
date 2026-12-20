@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Nav from '@/components/Nav';
 import Calculator from '@/components/Calculator';
 import Faq from '@/components/Faq';
 import PercentileTable from '@/components/PercentileTable';
@@ -42,7 +41,6 @@ export default async function YearPercentile({ params }: { params: Promise<{ yea
   ];
   return (
     <main className="page">
-      <Nav on="percentile" />
       <p className="crumbs"><Link href="/">Home</Link> › <Link href="/percentile/">Percentile calculator</Link> › CAT {y}</p>
       <h1>CAT {y} Score vs Percentile</h1>
       <p className="sub">Raw marks that corresponded to each percentile in CAT {y} (out of {m.max}), and a calculator for your own score. CAT {y} was held on {info.date}: {info.format}.</p>

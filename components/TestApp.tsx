@@ -57,6 +57,11 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
 
   // persist every change
   useEffect(() => { if (S) saveAttempt(meta.id, S); }, [S, meta.id]);
+  // the exam screen takes the whole window: hide the site sidebar while it is open
+  useEffect(() => {
+    document.body.classList.toggle('exam-on', view === 'exam');
+    return () => document.body.classList.remove('exam-on');
+  }, [view]);
 
   // ---------- state transitions (pure)
   const visit = (a: Attempt, i: number): Attempt =>
@@ -195,7 +200,7 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
     const n = saved ? Object.keys(saved.resp).length : 0;
     return (
       <main className="page">
-        <nav className="nav"><Link href="/">← All papers</Link></nav>
+        <p className="crumbs"><Link href="/">Dashboard</Link> › Mock test</p>
         <h1>{summary.h1}</h1>
         <p className="sub">{summary.source}</p>
         <div className="card">

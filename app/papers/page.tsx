@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Nav from '@/components/Nav';
 import { PAPERS, YEAR_INFO } from '@/lib/papers';
 import { breadcrumbs, jsonLd, pageMeta, shortTitle } from '@/lib/seo';
 import { abs } from '@/lib/site';
@@ -16,7 +15,6 @@ export default function PapersIndex() {
   const years = [...new Set(official.map(p => p.year))];
   return (
     <main className="page">
-      <Nav on="answers" />
       <h1>CAT Previous Year Question Papers with Answers</h1>
       <p className="sub">Every question from the actual CAT papers, with the official answer key. Read them online, or take any paper as a timed mock test.</p>
       {years.map(y => (
