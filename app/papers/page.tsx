@@ -1,0 +1,39 @@
+import Link from 'next/link';
+import Nav from '@/components/Nav';
+import { PAPERS, YEAR_INFO } from '@/lib/papers';
+import { breadcrumbs, jsonLd, pageMeta, shortTitle } from '@/lib/seo';
+import { abs } from '@/lib/site';
+
+export const metadata = pageMeta({
+  title: 'CAT Previous Year Papers with Answers (2017–2020)',
+  description: 'Free CAT previous year question papers with official answer keys: CAT 2020, 2019 and 2017, all slots. Read every VARC, DILR and QA question or take it as a mock.',
+  path: '/papers/',
+  keywords: ['CAT previous year question papers', 'CAT question paper with answers', 'CAT previous year papers with solutions', 'CAT answer key'],
+});
+
+export default function PapersIndex() {
+  const official = PAPERS.filter(p => !p.note);
+  const years = [...new Set(official.map(p => p.year))];
+  return (
+    <main className="page">
+      <Nav on="answers" />
+      <h1>CAT Previous Year Question Papers with Answers</h1>
+      <p className="sub">Every question from the actual CAT papers, with the official answer key. Read them online, or take any paper as a timed mock test.</p>
+      {years.map(y => (
+        <section className="card" key={y}>
+          <h2>CAT {y} question papers</h2>
+          <p className="note">Held on {YEAR_INFO[y].date}, conducted by {YEAR_INFO[y].iim}. {YEAR_INFO[y].format}.</p>
+          <ul>
+            {official.filter(p => p.year === y).map(p => (
+              <li key={p.id}>
+                <Link href={`/papers/${p.id}/`}>{shortTitle(p)} question paper with answers</Link>
+                {' · '}<Link href={`/test/${p.id}/`}>take as mock test</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([['Home', '/'], ['Question papers', '/papers/']], abs))} />
+    </main>
+  );
+}

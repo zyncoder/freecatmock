@@ -8,12 +8,14 @@
     "preview": "next build && wrangler dev",
     "deploy": "next build && wrangler deploy",
     "deploy:pages": "next build && wrangler pages deploy out --project-name freecatmock",
-    "lint": "next lint"
+    "lint": "next lint",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -1,0 +1,3132 @@
+{
+ "front": [
+  {
+   "t": "h1",
+   "html": "How To Use This Book"
+  },
+  {
+   "t": "p",
+   "html": "This book assumes you remember almost nothing from school maths. That is fine. It is built so that you can start at page one knowing nothing and finish able to attempt any CAT quant question."
+  },
+  {
+   "t": "h2",
+   "html": "The structure of every chapter"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<b>Part</b>",
+     "<b>What it does</b>"
+    ],
+    [
+     "<b>Why this matters</b>",
+     "How many questions this topic has actually given in recent CATs. Read this so you know how hard to push."
+    ],
+    [
+     "<b>Concept</b>",
+     "The idea explained in plain language, as if to someone who has never seen it. Blue boxes."
+    ],
+    [
+     "<b>Formula box</b>",
+     "The things you memorise. Gold boxes. Copy these into a separate notebook."
+    ],
+    [
+     "<b>Shortcut</b>",
+     "The faster method a trained test-taker uses. Green boxes."
+    ],
+    [
+     "<b>Trap</b>",
+     "The specific mistake CAT is trying to make you make. Red boxes. These are worth more than the formulas."
+    ],
+    [
+     "<b>Worked examples</b>",
+     "Solved with every step shown, including the thinking, not just the algebra."
+    ],
+    [
+     "<b>Practice</b>",
+     "Three levels: Warm-up, Medium, Exam-level. Exam-level questions are built to match real CAT difficulty."
+    ],
+    [
+     "<b>Solutions</b>",
+     "Full working for every practice question at the end of the chapter."
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "h2",
+   "html": "How to actually study a chapter"
+  },
+  {
+   "t": "oli",
+   "html": "1. <b>Read the concept section with a pen and paper.</b> Not on a screen only. Re-derive every worked example yourself before reading its solution."
+  },
+  {
+   "t": "oli",
+   "html": "2. <b>Do the Warm-up set untimed.</b> The goal here is correctness, not speed. If you get less than 8 out of 10, re-read the concept section. Do not move on."
+  },
+  {
+   "t": "oli",
+   "html": "3. <b>Do the Medium set untimed but tracked.</b> Note how long each takes. Anything over 4 minutes is a topic gap, not a speed problem."
+  },
+  {
+   "t": "oli",
+   "html": "4. <b>Do the Exam-level set timed at 2.5 minutes per question.</b> This is roughly CAT pace. Getting 50–60% here is a good result the first time."
+  },
+  {
+   "t": "oli",
+   "html": "5. <b>Log every wrong answer</b> in one notebook with the reason: <i>didn&#x27;t know the concept</i> / <i>knew it,</i> <i>calculation slip</i> / <i>misread the question</i>. After ten chapters this log will tell you more about your score than any mock will."
+  },
+  {
+   "t": "box",
+   "kind": "trap",
+   "title": "THE SINGLE BIGGEST BEGINNER MISTAKE",
+   "example": false,
+   "children": [
+    {
+     "t": "p",
+     "html": "Reading solutions and feeling like you understood. Understanding a solution is not the same skill as producing one. If you have not solved a question with a blank page in front of you, you cannot do that question. Treat every solution you read before attempting as a question you have <i>lost</i>, not learned."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "html": "What the QA section actually is"
+  },
+  {
+   "t": "p",
+   "html": "In CAT, Quantitative Aptitude is the third and last section. Recent pattern:"
+  },
+  {
+   "t": "li",
+   "html": "<b>22 questions</b> in the 2021–2024 pattern, <b>26 questions</b> in CAT 2025 (the paper was expanded back to 26 per section)."
+  },
+  {
+   "t": "li",
+   "html": "<b>40 minutes</b>, sectionally timed. You cannot go back to an earlier section."
+  },
+  {
+   "t": "li",
+   "html": "A mix of <b>MCQs</b> (+3 correct, −1 wrong) and <b>TITA</b> / non-MCQ type-in answers (+3 correct, <b>no</b> <b>negative</b>)."
+  },
+  {
+   "t": "li",
+   "html": "An on-screen basic calculator is provided, but it is slow to use. Mental arithmetic still decides your score."
+  },
+  {
+   "t": "box",
+   "kind": "concept",
+   "title": "THE NUMBER THAT SHOULD SHAPE YOUR PREP",
+   "example": false,
+   "children": [
+    {
+     "t": "p",
+     "html": "You do not need to attempt all 26. A 99 percentile in QA has historically come from roughly <b>13–16</b> <b>correct</b> answers with very few wrong ones. Accuracy beats coverage. This is why the topic priorities on the next page matter so much: chasing rare topics costs you the common ones."
+    }
+   ]
+  }
+ ],
+ "blueprint": [
+  {
+   "t": "h1",
+   "html": "Every QA Topic, Ranked By What CAT Actually Asks"
+  },
+  {
+   "t": "p",
+   "html": "Ranked from analysis of CAT papers across slots. Percentages are share of the QA section."
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<b>Cluster</b>",
+     "<b>Share of QA</b>",
+     "<b>Questions per slot</b>",
+     "<b>Verdict</b>"
+    ],
+    [
+     "<b>Arithmetic</b>",
+     "36–40%",
+     "8–10",
+     "The section is won or lost here. Master every sub-topic."
+    ],
+    [
+     "<b>Algebra</b>",
+     "30–34%",
+     "6–8",
+     "Second pillar. Together with Arithmetic this is ~70% of the paper."
+    ],
+    [
+     "<b>Geometry &amp;</b> <b>Mensuration</b>",
+     "12–15%",
+     "2–4",
+     "Steady and predictable. Learn the standard configurations."
+    ],
+    [
+     "<b>Number System</b>",
+     "7–9%",
+     "1–3",
+     "Small but cheap marks if you know factors and remainders."
+    ],
+    [
+     "<b>Modern Maths</b>",
+     "4–7%",
+     "1–2",
+     "Lowest return per hour. Learn the basics, do not go deep."
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "h2",
+   "html": "The 29 topics, with priority"
+  },
+  {
+   "t": "p",
+   "html": "<b>MUST</b> = never skip, appears almost every slot <b>IMPORTANT</b> = appears most years <b>LOW YIELD</b> = learn"
+  },
+  {
+   "t": "p",
+   "html": "only after everything above is solid"
+  },
+  {
+   "t": "h3",
+   "html": "Module 0 — Foundation Toolkit MUST"
+  },
+  {
+   "t": "p",
+   "html": "Not a CAT topic. It is the arithmetic and algebra machinery every other chapter assumes you already have. Skipping this is why most beginners stall in month two."
+  },
+  {
+   "t": "h3",
+   "html": "Module 1 — Arithmetic"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<b>#</b>",
+     "<b>Topic</b>",
+     "<b>Priority</b>",
+     "<b>Why</b>"
+    ],
+    [
+     "1",
+     "Percentages",
+     "<b>MUST</b>",
+     "Underpins profit-loss, interest, data interpretation. Rarely asked alone, always asked inside something else."
+    ],
+    [
+     "2",
+     "Profit, Loss &amp; Discount",
+     "<b>MUST</b>",
+     "One to three questions in almost every slot."
+    ],
+    [
+     "3",
+     "Simple &amp; Compound Interest",
+     "<b>MUST</b>",
+     "Reliably one question. Small syllabus, high return."
+    ],
+    [
+     "4",
+     "Ratio, Proportion &amp; Variation",
+     "<b>MUST</b>",
+     "Part of the highest-frequency cluster in CAT 2024–25."
+    ],
+    [
+     "5",
+     "Averages, Weighted Average &amp; Alligation",
+     "<b>MUST</b>",
+     "Same cluster. Alligation is the single most useful shortcut in QA."
+    ],
+    [
+     "6",
+     "Mixtures &amp; Solutions",
+     "<b>MUST</b>",
+     "Appeared in every slot of CAT 2025."
+    ],
+    [
+     "7",
+     "Time, Speed &amp; Distance",
+     "<b>MUST</b>",
+     "Two to four per slot including boats, trains, races, circular tracks."
+    ],
+    [
+     "8",
+     "Time &amp; Work (incl. pipes and cisterns)",
+     "<b>MUST</b>",
+     "Bundled with TSD in most analyses; consistently two to four per slot."
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "h3",
+   "html": "Module 2 — Algebra"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<b>#</b>",
+     "<b>Topic</b>",
+     "<b>Priority</b>",
+     "<b>Why</b>"
+    ],
+    [
+     "9",
+     "Linear Equations &amp; Integer Solutions",
+     "<b>MUST</b>",
+     "Grouped with inequalities as the top algebra bucket — up to four per slot."
+    ],
+    [
+     "10",
+     "Quadratic Equations",
+     "<b>MUST</b>",
+     "One to two per slot, in every slot of CAT 2025."
+    ],
+    [
+     "11",
+     "Inequalities &amp; Modulus",
+     "<b>MUST</b>",
+     "CAT&#x27;s favourite way to make an easy topic hard."
+    ],
+    [
+     "12",
+     "Logarithms",
+     "<b>IMPORTANT</b>",
+     "Roughly one per slot. Tiny syllabus — cheap marks once learnt."
+    ],
+    [
+     "13",
+     "Surds &amp; Indices",
+     "<b>IMPORTANT</b>",
+     "Usually inside a log or algebra question rather than standalone."
+    ],
+    [
+     "14",
+     "Functions &amp; Graphs",
+     "<b>IMPORTANT</b>",
+     "One to two per slot recently. Rising in frequency."
+    ],
+    [
+     "15",
+     "Progressions &amp; Series (AP, GP, HP)",
+     "<b>MUST</b>",
+     "One to two in every slot of CAT 2025."
+    ],
+    [
+     "16",
+     "Maxima, Minima &amp; AM–GM",
+     "<b>IMPORTANT</b>",
+     "Not a chapter in most books, but a recurring CAT question type."
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "h3",
+   "html": "Module 3 — Geometry &amp; Mensuration"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<b>#</b>",
+     "<b>Topic</b>",
+     "<b>Priority</b>",
+     "<b>Why</b>"
+    ],
+    [
+     "17",
+     "Lines, Angles &amp; Triangles",
+     "<b>MUST</b>",
+     "The base of every geometry question."
+    ],
+    [
+     "18",
+     "Triangle Centres, Medians &amp; Areas",
+     "<b>IMPORTANT</b>",
+     "Ratio-of-areas questions are a CAT staple."
+    ],
+    [
+     "19",
+     "Circles",
+     "<b>MUST</b>",
+     "Tangents, chords and cyclic quadrilaterals recur constantly."
+    ],
+    [
+     "20",
+     "Polygons &amp; Quadrilaterals",
+     "<b>IMPORTANT</b>",
+     "Usually one question, often combined with circles."
+    ],
+    [
+     "21",
+     "Mensuration — 2D and 3D",
+     "<b>MUST</b>",
+     "Cones, cylinders, spheres, cuboids. Formula-driven, so it is free marks."
+    ],
+    [
+     "22",
+     "Coordinate Geometry",
+     "<b>LOW YIELD</b>",
+     "Has thinned out considerably in recent papers. Learn the basics only."
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "box",
+   "kind": "note",
+   "title": "DELIBERATELY EXCLUDED",
+   "example": false,
+   "children": [
+    {
+     "t": "p",
+     "html": "<b>Trigonometry</b> and <b>calculus</b> are not part of what CAT actually tests. Trigonometry appears only as an occasional height-and-distance dressing on a right-triangle question, which the Triangles chapter covers. You will not find a trigonometry chapter here, and you should not spend a week on one."
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "html": "Module 4 — Number System"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<b>#</b>",
+     "<b>Topic</b>",
+     "<b>Priority</b>",
+     "<b>Why</b>"
+    ],
+    [
+     "23",
+     "Factors, Multiples &amp; Number of Divisors",
+     "<b>MUST</b>",
+     "The most asked number-system idea, and the most mechanical."
+    ],
+    [
+     "24",
+     "Remainders, Cyclicity &amp; Last Digits",
+     "<b>IMPORTANT</b>",
+     "One question most slots, often solvable by pattern-spotting alone."
+    ],
+    [
+     "25",
+     "Factorials &amp; Highest Power",
+     "<b>IMPORTANT</b>",
+     "One standard technique covers nearly every version of it."
+    ],
+    [
+     "26",
+     "Base Systems &amp; Number Properties",
+     "<b>LOW YIELD</b>",
+     "Rare, but trivially easy when it appears."
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "h3",
+   "html": "Module 5 — Modern Maths"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<b>#</b>",
+     "<b>Topic</b>",
+     "<b>Priority</b>",
+     "<b>Why</b>"
+    ],
+    [
+     "27",
+     "Permutations &amp; Combinations",
+     "<b>IMPORTANT</b>",
+     "Roughly one per slot. Accuracy here is poor even among toppers — learn the standard models, skip exotica."
+    ],
+    [
+     "28",
+     "Probability",
+     "<b>LOW YIELD</b>",
+     "Often zero questions in a slot. Basics only."
+    ],
+    [
+     "29",
+     "Set Theory &amp; Venn Diagrams",
+     "<b>IMPORTANT</b>",
+     "Appeared in CAT 2025 Slot 3. Also directly reusable in DILR."
+    ]
+   ],
+   "head": true
+  },
+  {
+   "t": "box",
+   "kind": "shortcut",
+   "title": "IF YOU ONLY HAD EIGHT WEEKS",
+   "example": false,
+   "children": [
+    {
+     "t": "p",
+     "html": "Do Module 0, then all of Arithmetic, then Linear/Quadratic/Inequalities, Progressions, Triangles, Circles, Mensuration, and Factors &amp; Divisors. That set alone covers roughly three quarters of a typical QA paper. Everything else is a bonus."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "html": "Order of study"
+  },
+  {
+   "t": "p",
+   "html": "Do not study in syllabus order. Study in dependency order, which is what this book follows:"
+  },
+  {
+   "t": "p",
+   "html": "<b>Foundation</b> → <b>Percentages</b> → <b>Profit &amp; Loss</b> → <b>Interest</b> → <b>Ratio</b> → <b>Averages &amp; Alligation</b> → <b>Mixtures</b> → <b>Time-Speed-Distance</b> → <b>Time &amp; Work</b> → <b>Linear</b> → <b>Quadratic</b> → <b>Inequalities</b> → <b>Surds &amp; Indices</b> → <b>Logs</b> → <b>Progressions</b> → <b>Functions</b> → <b>Maxima-Minima</b> → <b>Triangles</b> → <b>Centres &amp; Areas</b> → <b>Circles</b> → <b>Polygons</b> → <b>Mensuration</b> → <b>Coordinate</b> → <b>Factors</b> → <b>Remainders</b> → <b>Factorials</b> → <b>Bases</b> → <b>P&amp;C</b> → <b>Probability</b> → <b>Sets</b>"
+  },
+  {
+   "t": "p",
+   "html": "Each chapter after Percentages assumes you can do everything in the chapters before it."
+  }
+ ],
+ "chapters": [
+  {
+   "module": 0,
+   "num": 0,
+   "nodes": [
+    {
+     "t": "box",
+     "kind": "concept",
+     "title": "WHY THIS CHAPTER EXISTS",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "CAT will never ask you &quot;what is the LCM of 12 and 18&quot;. But almost every real CAT question hides three or four such steps inside it. If those steps are slow or shaky, you will run out of time on questions you actually understood. This chapter is the machinery. It is not optional and it is not revision — for most people starting from zero, it is the highest-value chapter in the book."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "0.1 Numbers you must know without thinking"
+    },
+    {
+     "t": "p",
+     "html": "There is no way around this. In a 40-minute section, pausing to work out 17×13 costs you a question. These tables must become recall, not calculation. Spend fifteen minutes a day on them for two weeks and they are yours for life."
+    },
+    {
+     "t": "h3",
+     "html": "Squares from 1 to 30"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "<b>1</b><br>1",
+       "<b>2</b><br>4",
+       "<b>3</b><br>9",
+       "<b>4</b><br>16",
+       "<b>5</b><br>25",
+       "<b>6</b><br>36",
+       "<b>7</b><br>49",
+       "<b>8</b><br>64",
+       "<b>9</b><br>81",
+       "<b>10</b><br>100"
+      ],
+      [
+       "<b>11</b><br>121",
+       "<b>12</b><br>144",
+       "<b>13</b><br>169",
+       "<b>14</b><br>196",
+       "<b>15</b><br>225",
+       "<b>16</b><br>256",
+       "<b>17</b><br>289",
+       "<b>18</b><br>324",
+       "<b>19</b><br>361",
+       "<b>20</b><br>400"
+      ],
+      [
+       "<b>21</b><br>441",
+       "<b>22</b><br>484",
+       "<b>23</b><br>529",
+       "<b>24</b><br>576",
+       "<b>25</b><br>625",
+       "<b>26</b><br>676",
+       "<b>27</b><br>729",
+       "<b>28</b><br>784",
+       "<b>29</b><br>841",
+       "<b>30</b><br>900"
+      ]
+     ],
+     "head": false
+    },
+    {
+     "t": "h3",
+     "html": "Cubes from 1 to 15"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "<b>1</b><br>1",
+       "<b>2</b><br>8",
+       "<b>3</b><br>27",
+       "<b>4</b><br>64",
+       "<b>5</b><br>125",
+       "<b>6</b><br>216",
+       "<b>7</b><br>343",
+       "<b>8</b><br>512"
+      ],
+      [
+       "<b>9</b><br>729",
+       "<b>10</b><br>1000",
+       "<b>11</b><br>1331",
+       "<b>12</b><br>1728",
+       "<b>13</b><br>2197",
+       "<b>14</b><br>2744",
+       "<b>15</b><br>3375",
+       ""
+      ]
+     ],
+     "head": false
+    },
+    {
+     "t": "h3",
+     "html": "Powers you will meet constantly"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "<b>Base</b>",
+       "<b>Powers</b>"
+      ],
+      [
+       "<b>2</b>",
+       "2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096"
+      ],
+      [
+       "<b>3</b>",
+       "3, 9, 27, 81, 243, 729, 2187"
+      ],
+      [
+       "<b>5</b>",
+       "5, 25, 125, 625, 3125"
+      ],
+      [
+       "<b>7</b>",
+       "7, 49, 343, 2401"
+      ]
+     ],
+     "head": true
+    },
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "WHY POWERS OF 2 MATTER SO MUCH",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Because 1024 ≈ 1000. So 2<sup>10</sup> ≈ 10<sup>3</sup>. That single fact lets you estimate huge powers in seconds, and it shows up in number system and logarithm questions repeatedly."
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "html": "Prime numbers up to 100"
+    },
+    {
+     "t": "p",
+     "html": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97. That is <b>25 primes</b>. Know this list cold — it is used every time you break a number into its prime factors."
+    },
+    {
+     "t": "h2",
+     "html": "0.2 The fraction ↔ decimal ↔ percentage table"
+    },
+    {
+     "t": "p",
+     "html": "This is the single most profitable table in CAT preparation. Nearly every arithmetic question involves converting between these three forms, and doing it by long division is fatal."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "<b>Fraction</b>",
+       "<b>Decimal</b>",
+       "<b>Percent</b>",
+       "<b>Fraction</b>",
+       "<b>Decimal</b>",
+       "<b>Percent</b>"
+      ],
+      [
+       "1/2",
+       "0.5",
+       "50%",
+       "1/13",
+       "0.0769…",
+       "7.69%"
+      ],
+      [
+       "1/3",
+       "0.333…",
+       "33.33%",
+       "1/14",
+       "0.0714…",
+       "7.14%"
+      ],
+      [
+       "1/4",
+       "0.25",
+       "25%",
+       "1/15",
+       "0.0666…",
+       "6.67%"
+      ],
+      [
+       "1/5",
+       "0.2",
+       "20%",
+       "1/16",
+       "0.0625",
+       "6.25%"
+      ],
+      [
+       "1/6",
+       "0.1666…",
+       "16.67%",
+       "1/17",
+       "0.0588…",
+       "5.88%"
+      ],
+      [
+       "1/7",
+       "0.142857…",
+       "14.29%",
+       "1/18",
+       "0.0555…",
+       "5.56%"
+      ],
+      [
+       "1/8",
+       "0.125",
+       "12.5%",
+       "1/19",
+       "0.0526…",
+       "5.26%"
+      ],
+      [
+       "1/9",
+       "0.111…",
+       "11.11%",
+       "1/20",
+       "0.05",
+       "5%"
+      ],
+      [
+       "1/10",
+       "0.1",
+       "10%",
+       "1/25",
+       "0.04",
+       "4%"
+      ],
+      [
+       "1/11",
+       "0.0909…",
+       "9.09%",
+       "1/40",
+       "0.025",
+       "2.5%"
+      ],
+      [
+       "1/12",
+       "0.08333…",
+       "8.33%",
+       "1/50",
+       "0.02",
+       "2%"
+      ]
+     ],
+     "head": true
+    },
+    {
+     "t": "p",
+     "html": "Where a value repeats forever (1/3, 1/6, 1/7 and so on) the percentage is rounded to two decimal places. That is precise enough for every CAT question — if an answer ever hinges on the exact value, work with the fraction itself rather than the decimal."
+    },
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "EVERYTHING ELSE IS A MULTIPLE OF THESE",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "You only ever need the unit fractions above. Any other fraction is just a multiple of one of them, worked out in your head:"
+      },
+      {
+       "t": "li",
+       "html": "3/8 = 3 × 12.5% = <b>37.5%</b> • 7/8 = 7 × 12.5% = <b>87.5%</b>"
+      },
+      {
+       "t": "li",
+       "html": "2/3 = 2 × 33.33% = <b>66.67%</b> • 5/6 = 5 × 16.67% = <b>83.33%</b>"
+      },
+      {
+       "t": "li",
+       "html": "3/7 = 3 × 14.29% = <b>42.86%</b>"
+      },
+      {
+       "t": "p",
+       "html": "Memorising twenty-two numbers and multiplying is far more reliable than memorising a hundred."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "HOW TO USE IT IN PRACTICE",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Seeing &quot;37.5% of 96&quot; and reaching for a calculator is slow. Recognising it as <b>3/8 of 96 = 36</b> takes two seconds. Whenever a percentage in a question is a multiple of one of the values above, immediately rewrite it as a fraction. This one habit is worth several marks."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 1",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "Find 87.5% of 256."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> 12.5% = 1/8 from the table, and 87.5% = 7 × 12.5%, so 87.5% = 7/8. The answer is (7/8) × 256 = 7 × 32 = <b>224</b>."
+      },
+      {
+       "t": "p",
+       "html": "Doing this as 0.875 × 256 by hand takes four times as long and invites a slip."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "0.3 Working with fractions"
+    },
+    {
+     "t": "h3",
+     "html": "The four operations"
+    },
+    {
+     "t": "li",
+     "html": "<b>Adding or subtracting:</b> make the denominators the same first. <i>a</i>/<i>b </i>±<i> c</i>/<i>d </i>= (<i>ad </i>±<i> bc</i>)/<i>bd</i>, then reduce."
+    },
+    {
+     "t": "li",
+     "html": "<b>Multiplying:</b> straight across. <i>a</i>/<i>b </i>×<i> c</i>/<i>d </i>=<i> ac</i>/<i>bd</i>. Always cancel <i>before</i> multiplying, never after."
+    },
+    {
+     "t": "li",
+     "html": "<b>Dividing:</b> flip the second one and multiply. <i>a</i>/<i>b </i>÷<i> c</i>/<i>d </i>=<i> a</i>/<i>b </i>×<i> d</i>/<i>c</i>."
+    },
+    {
+     "t": "h3",
+     "html": "Comparing two fractions fast"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "CROSS MULTIPLICATION",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "To compare <i>a</i>/<i>b</i> and <i>c</i>/<i>d</i> (all positive): compare <b>a×d</b> with <b>b×c</b>. Whichever product is bigger, that fraction is bigger."
+      },
+      {
+       "t": "p",
+       "html": "Example: 7/9 vs 8/11 → 7×11 = 77 and 9×8 = 72. Since 77 &gt; 72, <b>7/9 is larger</b>."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "THE ADD-TO-BOTH RULE — USED CONSTANTLY IN CAT",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Take a proper fraction (numerator smaller than denominator), like 3/5."
+      },
+      {
+       "t": "li",
+       "html": "Add the <b>same positive number to both</b> top and bottom → the fraction gets <b>bigger</b>, moving towards 1. (3/5 = 0.6, but 4/6 = 0.667)"
+      },
+      {
+       "t": "li",
+       "html": "For an improper fraction (top bigger than bottom), like 5/3, doing the same makes it <b>smaller</b>. (5/3 = 1.67, but 6/4 = 1.5)"
+      },
+      {
+       "t": "p",
+       "html": "Either way, adding the same amount to top and bottom pulls the fraction <b>towards 1</b>. This single idea solves a whole family of comparison questions without any calculation."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "0.4 The algebra you will use every single day"
+    },
+    {
+     "t": "h3",
+     "html": "Transposing — moving things across the equals sign"
+    },
+    {
+     "t": "p",
+     "html": "An equation is a balance. Whatever you do to one side you must do to the other. In shorthand, when a term crosses the <b>=</b> sign, it flips its operation:"
+    },
+    {
+     "t": "li",
+     "html": "added → becomes subtracted (<i>x </i>+ 5 = 12 ⇒<i> x </i>= 12 − 5)"
+    },
+    {
+     "t": "li",
+     "html": "multiplied → becomes divided (3<i>x </i>= 12 ⇒<i> x </i>= 12 ÷ 3)"
+    },
+    {
+     "t": "li",
+     "html": "squared → becomes a square root, and so on"
+    },
+    {
+     "t": "h3",
+     "html": "The identities — memorise all nine"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "MUST BE MEMORISED",
+     "example": false,
+     "children": [
+      {
+       "t": "oli",
+       "html": "1. (a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>"
+      },
+      {
+       "t": "oli",
+       "html": "2. (a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup>"
+      },
+      {
+       "t": "oli",
+       "html": "3. a<sup>2</sup> − b<sup>2</sup> = (a + b)(a − b)"
+      },
+      {
+       "t": "oli",
+       "html": "4. (a + b)<sup>3</sup> = a<sup>3</sup> + b<sup>3</sup> + 3ab(a + b)"
+      },
+      {
+       "t": "oli",
+       "html": "5. (a − b)<sup>3</sup> = a<sup>3</sup> − b<sup>3</sup> − 3ab(a − b)"
+      },
+      {
+       "t": "oli",
+       "html": "6. a<sup>3</sup> + b<sup>3</sup> = (a + b)(a<sup>2</sup> − ab + b<sup>2</sup>)"
+      },
+      {
+       "t": "oli",
+       "html": "7. a<sup>3</sup> − b<sup>3</sup> = (a − b)(a<sup>2</sup> + ab + b<sup>2</sup>)"
+      },
+      {
+       "t": "oli",
+       "html": "8. (a + b + c)<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup> + 2(ab + bc + ca)"
+      },
+      {
+       "t": "oli",
+       "html": "9. a<sup>3</sup> + b<sup>3</sup> + c<sup>3</sup> − 3abc = (a + b + c)(a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup> − ab − bc − ca)"
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "concept",
+     "title": "THE TWO CONSEQUENCES YOU WILL USE MOST",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "From identity 9: if <b>a + b + c = 0</b>, then <b>a</b><sup>3</sup><b> + b</b><sup>3</sup><b> + c</b><sup>3</sup><b> = 3abc</b>. And if a<sup>3</sup>+b<sup>3</sup>+c<sup>3</sup> = 3abc with a+b+c ≠ 0, then <b>a = b = c</b>."
+      },
+      {
+       "t": "p",
+       "html": "From identities 1 and 2, the pair CAT loves: if you know <b>x + 1/x</b>, then"
+      },
+      {
+       "t": "li",
+       "html": "x<sup>2</sup> + 1/x<sup>2</sup> = (x + 1/x)<sup>2</sup> − 2"
+      },
+      {
+       "t": "li",
+       "html": "x<sup>3</sup> + 1/x<sup>3</sup> = (x + 1/x)<sup>3</sup> − 3(x + 1/x)"
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 2",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "If <i>a </i>+<i> b </i>= 9 and <i>ab </i>= 20, find <i>a</i><sup>2</sup> +<i> b</i><sup>2</sup> and <i>a</i><sup>3</sup> +<i> b</i><sup>3</sup>."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b>"
+      },
+      {
+       "t": "p",
+       "html": "(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>, so a<sup>2</sup> + b<sup>2</sup> = (a+b)<sup>2</sup> − 2ab = 81 − 40 = <b>41</b>."
+      },
+      {
+       "t": "p",
+       "html": "(a + b)<sup>3</sup> = a<sup>3</sup> + b<sup>3</sup> + 3ab(a+b), so a<sup>3</sup> + b<sup>3</sup> = 729 − 3(20)(9) = 729 − 540 = <b>189</b>."
+      },
+      {
+       "t": "p",
+       "html": "Note that we never had to find a and b themselves. That is the whole point of the identities — they let you answer without solving."
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "html": "Factorising a quadratic by splitting the middle term"
+    },
+    {
+     "t": "p",
+     "html": "To factorise <i>x</i><sup>2</sup> +<i> bx </i>+<i> c</i>, find two numbers that <b>multiply to c</b> and <b>add to b</b>."
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 3",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "Factorise <i>x</i><sup>2</sup> − 7<i>x </i>+ 12."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Need two numbers multiplying to +12 and adding to −7. Both must be negative. Options for 12: (1,12), (2,6), (3,4). The pair (−3, −4) adds to −7. ✓"
+      },
+      {
+       "t": "p",
+       "html": "So <i>x</i><sup>2</sup> − 7<i>x </i>+ 12 = (<i>x </i>− 3)(<i>x </i>− 4), giving roots <b>x = 3 or x = 4</b>."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "html": "If there is a coefficient in front of x<sup>2</sup>, as in 6<i>x</i><sup>2</sup> + 11<i>x </i>+ 3: find two numbers multiplying to (6 × 3) = 18 and adding to 11, namely 9 and 2. Split: 6<i>x</i><sup>2</sup> + 9<i>x </i>+ 2<i>x </i>+ 3 = 3<i>x</i>(2<i>x </i>+ 3) + 1(2<i>x </i>+ 3) = (3<i>x </i>+ 1)(2<i>x </i>+ 3)."
+    },
+    {
+     "t": "h3",
+     "html": "Two equations, two unknowns"
+    },
+    {
+     "t": "p",
+     "html": "Two reliable methods:"
+    },
+    {
+     "t": "li",
+     "html": "<b>Substitution</b> — make one variable the subject in one equation, put that expression into the other."
+    },
+    {
+     "t": "li",
+     "html": "<b>Elimination</b> — multiply the equations so one variable has matching coefficients, then add or subtract to kill it."
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 4",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "Solve 2<i>x </i>+ 3<i>y </i>= 13 and 4<i>x </i>−<i> y </i>= 5."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution (substitution).</b> From the second equation, <i>y </i>= 4<i>x </i>− 5."
+      },
+      {
+       "t": "p",
+       "html": "Put into the first: 2<i>x </i>+ 3(4<i>x </i>− 5) = 13 ⇒ 2<i>x </i>+ 12<i>x </i>− 15 = 13 ⇒ 14<i>x </i>= 28 ⇒<i> x </i>= 2. Then <i>y </i>= 4(2) − 5 = 3. So <b>x = 2, y = 3</b>."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "0.5 Powers, roots and surds"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "LAWS OF EXPONENTS",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup> | a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup> | (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>"
+      },
+      {
+       "t": "p",
+       "html": "(ab)<sup>m</sup> = a<sup>m</sup>b<sup>m</sup> | a<sup>0</sup> = 1 (for a ≠ 0) | a<sup>−m</sup> = 1/a<sup>m</sup>"
+      },
+      {
+       "t": "p",
+       "html": "a<sup>m/n</sup> = the n-th root of a<sup>m</sup> | so 8<sup>2/3</sup> = (cube root of 8)<sup>2</sup> = 2<sup>2</sup> = 4"
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "trap",
+     "title": "TWO ERRORS BEGINNERS MAKE EVERY TIME",
+     "example": false,
+     "children": [
+      {
+       "t": "li",
+       "html": "<b>(a + b)</b><sup>2</sup><b> is NOT a</b><sup>2</sup><b> + b</b><sup>2</sup><b>.</b> The 2ab is not optional."
+      },
+      {
+       "t": "li",
+       "html": "<b>√(a + b) is NOT √a + √b.</b> Check: √(9+16) = √25 = 5, but √9 + √16 = 3 + 4 = 7. Not the same."
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "html": "Rationalising a denominator"
+    },
+    {
+     "t": "p",
+     "html": "A fraction with a root on the bottom is hard to work with. Multiply top and bottom by the <b>conjugate</b> — the same expression with the middle sign flipped. This works because (<i>a</i>+<i>b</i>)(<i>a</i>−<i>b</i>) =<i> a</i><sup>2</sup> −<i> b</i><sup>2</sup>, which removes the roots."
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 5",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "Simplify 1 / (√7 − √5)."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Multiply top and bottom by the conjugate (√7 + √5):"
+      },
+      {
+       "t": "p",
+       "html": "Denominator becomes (√7)<sup>2</sup> − (√5)<sup>2</sup> = 7 − 5 = 2."
+      },
+      {
+       "t": "p",
+       "html": "So the answer is <b>(√7 + √5) / 2</b>."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "0.6 Divisibility, factors, LCM and HCF"
+    },
+    {
+     "t": "h3",
+     "html": "Divisibility rules"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "<b>Divisor</b>",
+       "<b>Test</b>"
+      ],
+      [
+       "<b>2</b>",
+       "Last digit is even."
+      ],
+      [
+       "<b>3</b>",
+       "Sum of all digits is divisible by 3."
+      ],
+      [
+       "<b>4</b>",
+       "Last <i>two</i> digits form a number divisible by 4."
+      ],
+      [
+       "<b>5</b>",
+       "Last digit is 0 or 5."
+      ],
+      [
+       "<b>6</b>",
+       "Divisible by 2 <i>and</i> by 3."
+      ],
+      [
+       "<b>8</b>",
+       "Last <i>three</i> digits form a number divisible by 8."
+      ],
+      [
+       "<b>9</b>",
+       "Sum of all digits is divisible by 9."
+      ],
+      [
+       "<b>11</b>",
+       "(Sum of digits in odd positions) − (sum in even positions) is 0 or a multiple of 11."
+      ],
+      [
+       "<b>25</b>",
+       "Last two digits are 00, 25, 50 or 75."
+      ]
+     ],
+     "head": true
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 6",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "Is 473088 divisible by 11?"
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Counting positions from the right: digits are 8, 8, 0, 3, 7, 4."
+      },
+      {
+       "t": "p",
+       "html": "Odd positions (1st, 3rd, 5th): 8 + 0 + 7 = 15."
+      },
+      {
+       "t": "p",
+       "html": "Even positions (2nd, 4th, 6th): 8 + 3 + 4 = 15."
+      },
+      {
+       "t": "p",
+       "html": "Difference = 0, which counts as a multiple of 11. So <b>yes</b>."
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "html": "Prime factorisation"
+    },
+    {
+     "t": "p",
+     "html": "Break a number into a product of primes. Divide repeatedly by the smallest prime that goes in."
+    },
+    {
+     "t": "p",
+     "html": "360 ÷ 2 = 180, ÷ 2 = 90, ÷ 2 = 45, ÷ 3 = 15, ÷ 3 = 5, ÷ 5 = 1. So <b>360 = 2</b><sup>3</sup><b> × 3</b><sup>2</sup><b> × 5</b>."
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "NUMBER OF FACTORS",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "If <i>N </i>=<i> p</i><sup>a</sup> ×<i> q</i><sup>b</sup> ×<i> r</i><sup>c</sup> (p, q, r prime), then the total number of factors of N is"
+      },
+      {
+       "t": "p",
+       "html": "<b>(a + 1)(b + 1)(c + 1)</b>"
+      },
+      {
+       "t": "p",
+       "html": "For 360 = 2<sup>3</sup>×3<sup>2</sup>×5<sup>1</sup>: (3+1)(2+1)(1+1) = 4 × 3 × 2 = <b>24 factors</b>."
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "html": "HCF and LCM"
+    },
+    {
+     "t": "li",
+     "html": "<b>HCF</b> (Highest Common Factor) — the biggest number that divides all of them. From prime factorisation: take each <b>common</b> prime at its <b>lowest</b> power."
+    },
+    {
+     "t": "li",
+     "html": "<b>LCM</b> (Lowest Common Multiple) — the smallest number all of them divide into. Take <b>every</b> prime that appears, at its <b>highest</b> power."
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "KEY RELATIONS",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "For exactly <b>two</b> numbers: <b>HCF × LCM = product of the two numbers</b>. (This does <i>not</i> extend to three numbers.)"
+      },
+      {
+       "t": "p",
+       "html": "For fractions:"
+      },
+      {
+       "t": "li",
+       "html": "HCF of fractions = HCF of numerators ÷ LCM of denominators"
+      },
+      {
+       "t": "li",
+       "html": "LCM of fractions = LCM of numerators ÷ HCF of denominators"
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 7",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "Find the HCF and LCM of 84 and 126."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> 84 = 2<sup>2</sup> × 3 × 7 and 126 = 2 × 3<sup>2</sup> × 7."
+      },
+      {
+       "t": "p",
+       "html": "<b>HCF</b> — common primes at lowest powers: 2<sup>1</sup> × 3<sup>1</sup> × 7<sup>1</sup> = <b>42</b>."
+      },
+      {
+       "t": "p",
+       "html": "<b>LCM</b> — all primes at highest powers: 2<sup>2</sup> × 3<sup>2</sup> × 7 = <b>252</b>."
+      },
+      {
+       "t": "p",
+       "html": "Check: 42 × 252 = 10584, and 84 × 126 = 10584. ✓"
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "concept",
+     "title": "THE CLASSIC LCM QUESTION SHAPE",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "&quot;The smallest number which when divided by 12, 15 and 20 leaves remainder 5 in each case.&quot; A number leaving the same remainder r with all of them is <b>LCM + r</b>. Here LCM(12,15,20) = 60, so the answer is 65. Recognising this shape saves you from trying numbers one by one."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "0.7 Calculation speed tricks worth learning"
+    },
+    {
+     "t": "h3",
+     "html": "Multiplying by 5, 25, 125"
+    },
+    {
+     "t": "p",
+     "html": "Instead of multiplying, divide and shift. ×5 is ×10 ÷ 2. ×25 is ×100 ÷ 4. ×125 is ×1000 ÷ 8."
+    },
+    {
+     "t": "p",
+     "html": "So 68 × 25 = 6800 ÷ 4 = <b>1700</b>. And 48 × 125 = 48000 ÷ 8 = <b>6000</b>."
+    },
+    {
+     "t": "h3",
+     "html": "Multiplying by 11"
+    },
+    {
+     "t": "p",
+     "html": "For a two-digit number, add the two digits and place the sum in the middle. 43 × 11 → 4, (4+3), 3 → <b>473</b>. If the middle sum exceeds 9, carry over: 78 × 11 → 7, 15, 8 → carry the 1 → <b>858</b>."
+    },
+    {
+     "t": "h3",
+     "html": "Squaring using the identities"
+    },
+    {
+     "t": "p",
+     "html": "Any square can be turned into an easy one using (<i>a </i>±<i> b</i>)<sup>2</sup> with a round <i>a</i>."
+    },
+    {
+     "t": "li",
+     "html": "47<sup>2</sup> = (50 − 3)<sup>2</sup> = 2500 − 300 + 9 = <b>2209</b>"
+    },
+    {
+     "t": "li",
+     "html": "103<sup>2</sup> = (100 + 3)<sup>2</sup> = 10000 + 600 + 9 = <b>10609</b>"
+    },
+    {
+     "t": "h3",
+     "html": "Products that are a difference of squares"
+    },
+    {
+     "t": "p",
+     "html": "Whenever two numbers are equally spaced around a round number, use (<i>a</i>−<i>b</i>)(<i>a</i>+<i>b</i>) =<i> a</i><sup>2</sup> −<i> b</i><sup>2</sup>."
+    },
+    {
+     "t": "p",
+     "html": "96 × 104 = (100 − 4)(100 + 4) = 10000 − 16 = <b>9984</b>."
+    },
+    {
+     "t": "h3",
+     "html": "Numbers ending in 5"
+    },
+    {
+     "t": "p",
+     "html": "To square a number ending in 5: take the part before the 5, multiply it by the next integer, and stick 25 on the end."
+    },
+    {
+     "t": "p",
+     "html": "35<sup>2</sup>: 3 × 4 = 12 → <b>1225</b>. 75<sup>2</sup>: 7 × 8 = 56 → <b>5625</b>. 105<sup>2</sup>: 10 × 11 = 110 → <b>11025</b>."
+    },
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "APPROXIMATION DISCIPLINE",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "In an MCQ where the options are far apart, do not compute exactly. Round to convenient numbers, get an estimate, and pick the option in range. Learn to notice when precision is needed (options 4.2 / 4.3 / 4.4) and when it is not (options 40 / 80 / 120 / 200)."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "0.8 Order of operations and signs"
+    },
+    {
+     "t": "p",
+     "html": "<b>BODMAS</b> — Brackets, Orders (powers and roots), Division and Multiplication (left to right), Addition and Subtraction (left to right)."
+    },
+    {
+     "t": "box",
+     "kind": "trap",
+     "title": "SIGN RULES PEOPLE GET WRONG UNDER PRESSURE",
+     "example": false,
+     "children": [
+      {
+       "t": "li",
+       "html": "A minus sign in front of a bracket flips every sign inside: −(<i>x </i>− 3) = −<i>x </i>+ 3."
+      },
+      {
+       "t": "li",
+       "html": "(−3)<sup>2</sup> = 9 but −3<sup>2</sup> = −9. The bracket changes everything."
+      },
+      {
+       "t": "li",
+       "html": "Dividing or multiplying an <b>inequality</b> by a negative number <b>reverses</b> the inequality sign. This one costs more CAT marks than any other single rule."
+      }
+     ]
+    }
+   ],
+   "title": "The Foundation Toolkit",
+   "practice_intro": [
+    {
+     "t": "p",
+     "html": "Thirty questions. Do them on paper. Solutions begin after the last question — do not read ahead."
+    }
+   ],
+   "after": [
+    {
+     "t": "box",
+     "kind": "concept",
+     "title": "BEFORE YOU MOVE ON",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Go back to any question you got wrong and write, in one line, <b>which specific fact you were</b> <b>missing</b>. Not &quot;I made a silly mistake&quot; — those are usually a fact you don&#x27;t hold firmly enough. Then move to Chapter 1."
+      }
+     ]
+    }
+   ],
+   "sets": [
+    {
+     "name": "Warm-Up",
+     "note": "untimed, aim for 9 or 10 out of 10",
+     "qs": [
+      {
+       "n": 1,
+       "q": "Compute 17<sup>2</sup> + 23<sup>2</sup> − 19<sup>2</sup>.",
+       "a": "289 + 529 − 361 = 818 − 361 = <b>457</b>."
+      },
+      {
+       "n": 2,
+       "q": "Simplify 3/4 + 5/6 − 2/3.",
+       "a": "LCD of 4, 6, 3 is 12. 9/12 + 10/12 − 8/12 = <b>11/12</b>."
+      },
+      {
+       "n": 3,
+       "q": "Which is larger, 7/9 or 8/11?",
+       "a": "Cross multiply: 7×11 = 77 and 9×8 = 72. Since 77 &gt; 72, <b>7/9 is larger</b>."
+      },
+      {
+       "n": 4,
+       "q": "Write 0.375 as a fraction in its lowest terms.",
+       "a": "0.375 = 375/1000. Divide top and bottom by 125: <b>3/8</b>. (Faster: 0.125 = 1/8 from the table, and 0.375 = 3 × 0.125.)"
+      },
+      {
+       "n": 5,
+       "q": "Find the HCF and the LCM of 84 and 126.",
+       "a": "84 = 2<sup>2</sup>×3×7, 126 = 2×3<sup>2</sup>×7. HCF = 2×3×7 = <b>42</b>; LCM = 2<sup>2</sup>×3<sup>2</sup>×7 = <b>252</b>."
+      },
+      {
+       "n": 6,
+       "q": "Expand (<i>x </i>+ 5)(<i>x </i>− 3).",
+       "a": "x<sup>2</sup> − 3x + 5x − 15 = <b>x</b><sup>2</sup><b> + 2x − 15</b>."
+      },
+      {
+       "n": 7,
+       "q": "Factorise <i>x</i><sup>2</sup> − 7<i>x </i>+ 12.",
+       "a": "Two numbers multiplying to 12 and adding to −7 are −3 and −4. So <b>(x − 3)(x − 4)</b>."
+      },
+      {
+       "n": 8,
+       "q": "Evaluate 2<sup>8</sup> ÷ 2<sup>3</sup> × 2<sup>2</sup>.",
+       "a": "2<sup>8−3+2</sup> = 2<sup>7</sup> = <b>128</b>."
+      },
+      {
+       "n": 9,
+       "q": "Is 473088 divisible by 11?",
+       "a": "From the right: odd-position digits 8 + 0 + 7 = 15; even-position digits 8 + 3 + 4 = 15. Difference 0 ⇒ <b>yes, divisible by 11</b>."
+      },
+      {
+       "n": 10,
+       "q": "Find 96 × 104 without long multiplication.",
+       "a": "(100 − 4)(100 + 4) = 10000 − 16 = <b>9984</b>."
+      }
+     ]
+    },
+    {
+     "name": "Medium",
+     "note": "track your time; anything over 4 minutes signals a concept gap",
+     "qs": [
+      {
+       "n": 11,
+       "q": "Simplify: (2/3 of 45) + (3/5 of 80) − 25% of 120.",
+       "a": "(2/3)×45 = 30. (3/5)×80 = 48. 25% of 120 = 30. So 30 + 48 − 30 = <b>48</b>."
+      },
+      {
+       "n": 12,
+       "q": "If <i>a </i>+<i> b </i>= 9 and <i>ab </i>= 20, find <i>a</i><sup>2</sup> +<i> b</i><sup>2</sup> and <i>a</i><sup>3</sup> +<i> b</i><sup>3</sup>.",
+       "a": "a<sup>2</sup> + b<sup>2</sup> = (a+b)<sup>2</sup> − 2ab = 81 − 40 = <b>41</b>.<br>a<sup>3</sup> + b<sup>3</sup> = (a+b)<sup>3</sup> − 3ab(a+b) = 729 − 3(20)(9) = 729 − 540 = <b>189</b>."
+      },
+      {
+       "n": 13,
+       "q": "Rationalise the denominator of 1 / (√7 − √5).",
+       "a": "Multiply top and bottom by (√7 + √5). Denominator = 7 − 5 = 2. Answer: <b>(√7 + √5)/2</b>."
+      },
+      {
+       "n": 14,
+       "q": "Find the smallest number which, when divided by 12, 15 and 20, leaves a remainder of 5 in each case.",
+       "a": "LCM(12, 15, 20): 12 = 2<sup>2</sup>×3, 15 = 3×5, 20 = 2<sup>2</sup>×5 ⇒ LCM = 2<sup>2</sup>×3×5 = 60. Same remainder in every case means the answer is LCM + 5 = <b>65</b>."
+      },
+      {
+       "n": 15,
+       "q": "Solve for x and y: 2<i>x </i>+ 3<i>y </i>= 13 and 4<i>x </i>−<i> y </i>= 5.",
+       "a": "From the second equation y = 4x − 5. Substituting: 2x + 12x − 15 = 13 ⇒ 14x = 28 ⇒ x = 2, y = 3. So <b>x = 2, y = 3</b>."
+      },
+      {
+       "n": 16,
+       "q": "If <i>a </i>+<i> b </i>+<i> c </i>= 10 and <i>ab </i>+<i> bc </i>+<i> ca </i>= 31, find <i>a</i><sup>2</sup> +<i> b</i><sup>2</sup> +<i> c</i><sup>2</sup>.",
+       "a": "(a+b+c)<sup>2</sup> = a<sup>2</sup>+b<sup>2</sup>+c<sup>2</sup> + 2(ab+bc+ca) ⇒ 100 = a<sup>2</sup>+b<sup>2</sup>+c<sup>2</sup> + 62 ⇒ <b>38</b>."
+      },
+      {
+       "n": 17,
+       "q": "If 2<sup>x</sup><sup>+</sup><sup>2</sup> = 32, find x.",
+       "a": "32 = 2<sup>5</sup>, so x + 2 = 5 ⇒ <b>x = 3</b>."
+      },
+      {
+       "n": 18,
+       "q": "Find the HCF of the fractions 3/4, 5/6 and 7/8.",
+       "a": "HCF of fractions = HCF(3,5,7) ÷ LCM(4,6,8) = 1 ÷ 24 = <b>1/24</b>."
+      },
+      {
+       "n": 19,
+       "q": "Simplify 125<sup>2</sup><sup>/</sup><sup>3</sup> × 16<sup>3</sup><sup>/</sup><sup>4</sup> ÷ 8<sup>4</sup><sup>/</sup><sup>3</sup>.",
+       "a": "125<sup>2/3</sup> = 5<sup>2</sup> = 25. 16<sup>3/4</sup> = 2<sup>3</sup> = 8. 8<sup>4/3</sup> = 2<sup>4</sup> = 16.<br>So 25 × 8 ÷ 16 = 200/16 = <b>12.5</b>."
+      },
+      {
+       "n": 20,
+       "q": "How many factors does 360 have?",
+       "a": "360 = 2<sup>3</sup>×3<sup>2</sup>×5<sup>1</sup>. Factors = (3+1)(2+1)(1+1) = <b>24</b>."
+      },
+      {
+       "n": 21,
+       "q": "Compute 47<sup>2</sup> mentally, using a round base.",
+       "a": "(50 − 3)<sup>2</sup> = 2500 − 2(50)(3) + 9 = 2500 − 300 + 9 = <b>2209</b>."
+      },
+      {
+       "n": 22,
+       "q": "Solve for x: (<i>x </i>+ 2)/3 + (<i>x </i>− 4)/2 = 2.",
+       "a": "Multiply through by 6: 2(x + 2) + 3(x − 4) = 12 ⇒ 2x + 4 + 3x − 12 = 12 ⇒ 5x = 20 ⇒ <b>x = 4</b>."
+      }
+     ]
+    },
+    {
+     "name": "Exam-Level",
+     "note": "2.5 minutes each, timed",
+     "qs": [
+      {
+       "n": 23,
+       "q": "If <i>x </i>+ 1/<i>x </i>= 5, find the values of <i>x</i><sup>2</sup> + 1/<i>x</i><sup>2</sup> and <i>x</i><sup>3</sup> + 1/<i>x</i><sup>3</sup>.",
+       "a": "Square both sides: (x + 1/x)<sup>2</sup> = x<sup>2</sup> + 2 + 1/x<sup>2</sup> = 25, so <b>x</b><sup>2</sup><b> + 1/x</b><sup>2</sup><b> = 23</b>.<br>Cube both sides: (x + 1/x)<sup>3</sup> = x<sup>3</sup> + 1/x<sup>3</sup> + 3(x + 1/x) = 125, so x<sup>3</sup> + 1/x<sup>3</sup> = 125 − 15 = <b>110</b>. <i>Note:</i> notice you were never asked to find x, and you should never try. That is the intended trap."
+      },
+      {
+       "n": 24,
+       "q": "Find the largest three-digit number that is divisible by 8, 12 and 15.",
+       "a": "LCM(8, 12, 15) = 120. The largest multiple of 120 below 1000 is 120 × 8 = <b>960</b>."
+      },
+      {
+       "n": 25,
+       "q": "<i>N </i>= 2<sup>5</sup> × 3<sup>4</sup> × 5<sup>2</sup>. How many factors of N are perfect squares?",
+       "a": "A factor is 2<sup>p</sup>3<sup>q</sup>5<sup>r</sup> with 0≤p≤5, 0≤q≤4, 0≤r≤2. For it to be a perfect square, every exponent must be even.<br>p ∈ {0, 2, 4} → 3 choices. q ∈ {0, 2, 4} → 3 choices. r ∈ {0, 2} → 2 choices.<br>Total = 3 × 3 × 2 = <b>18</b>."
+      },
+      {
+       "n": 26,
+       "q": "Simplify (√5 + √3)/(√5 − √3) + (√5 − √3)/(√5 + √3).",
+       "a": "Put over the common denominator (√5−√3)(√5+√3) = 5 − 3 = 2.<br>Numerator = (√5+√3)<sup>2</sup> + (√5−√3)<sup>2</sup> = (8 + 2√15) + (8 − 2√15) = 16.<br>So the value is 16/2 = <b>8</b>.<br><i>Note:</i> the surds cancel. Whenever you see a conjugate pair added like this, expect a clean integer."
+      },
+      {
+       "n": 27,
+       "q": "If <i>a</i><sup>3</sup> +<i> b</i><sup>3</sup> +<i> c</i><sup>3</sup> = 3<i>abc</i> and <i>a </i>+<i> b </i>+<i> c </i>≠ 0, what must be true about a, b and c?",
+       "a": "Use identity 9: a<sup>3</sup>+b<sup>3</sup>+c<sup>3</sup> − 3abc = (a+b+c)(a<sup>2</sup>+b<sup>2</sup>+c<sup>2</sup> − ab − bc − ca) = 0. Since a+b+c ≠ 0, the second bracket must be 0. Multiplying it by 2 gives (a−b)<sup>2</sup> + (b−c)<sup>2</sup> + (c−a)<sup>2</sup> =<br>Therefore <b>a = b = c</b>."
+      },
+      {
+       "n": 28,
+       "q": "Three bells toll at intervals of 9, 12 and 15 seconds respectively. They toll together at exactly 9:00:00 am. How many more times will all three toll together during the next one hour?",
+       "a": "They toll together every LCM(9, 12, 15) = 180 seconds = 3 minutes.<br>In 60 minutes there are 60 ÷ 3 = <b>20</b> such moments (at 9:03, 9:06, …, 10:00), not counting the 9:00:00 start."
+      },
+      {
+       "n": 29,
+       "q": "Find the unit digit of 7<sup>95</sup>.",
+       "a": "Unit digits of powers of 7 cycle with period 4: 7, 9, 3, 1, then repeat.<br>95 ÷ 4 leaves remainder 3, so we want the 3rd in the cycle → <b>3</b>."
+      },
+      {
+       "n": 30,
+       "q": "A positive number leaves remainder 3 when divided by 5, and remainder 4 when divided by 7. Find the smallest such number.",
+       "a": "Numbers leaving remainder 3 on division by 5: 3, 8, 13, 18, 23, …<br>Check each against &quot;remainder 4 when divided by 7&quot;: 3 → 3. 8 → 1. 13 → 6. 18 → 4 ✓ Answer <b>18</b>. (All such numbers are 18, 53, 88, … — i.e. 18 + 35k, since the pattern repeats every LCM(5,7) = 35.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "module": 1,
+   "num": 1,
+   "nodes": [
+    {
+     "t": "box",
+     "kind": "concept",
+     "title": "WHY THIS MATTERS",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "CAT almost never asks a pure percentage question. It asks profit-and-loss questions, interest questions, mixture questions and data interpretation questions — and every one of them is a percentage question wearing a costume. Roughly a third of the whole QA section runs on the ideas in this chapter. It is also the chapter where speed compounds the most: the difference between a trained and an untrained solver on a percentage step is about forty seconds, repeated fifteen times a paper."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "1.1 What a percentage actually is"
+    },
+    {
+     "t": "p",
+     "html": "&quot;Per cent&quot; means <b>per hundred</b>. When you write 35%, you are writing the fraction 35/100. Nothing more."
+    },
+    {
+     "t": "p",
+     "html": "So there are only three forms of the same thing, and you must move between them without thinking:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "<b>Percent</b>",
+       "<b>Fraction</b>",
+       "<b>Decimal</b>"
+      ],
+      [
+       "35%",
+       "35/100 = 7/20",
+       "0.35"
+      ],
+      [
+       "200%",
+       "200/100 = 2",
+       "2.0"
+      ],
+      [
+       "0.5%",
+       "0.5/100 = 1/200",
+       "0.005"
+      ]
+     ],
+     "head": true
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "THE THREE BASIC QUESTIONS",
+     "example": false,
+     "children": [
+      {
+       "t": "oli",
+       "html": "<b>1. What is x% of N?</b> → (x/100) × N"
+      },
+      {
+       "t": "oli",
+       "html": "<b>2. A is what percent of B?</b> → (A/B) × 100"
+      },
+      {
+       "t": "oli",
+       "html": "<b>3. x% of what number is A?</b> → A × (100/x)"
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "trap",
+     "title": "THE &quot;OF&quot; TRAP",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "&quot;A is 25% <b>of</b> B&quot; and &quot;A is 25% <b>more than</b> B&quot; are completely different statements."
+      },
+      {
+       "t": "li",
+       "html": "A is 25% <b>of</b> B ⇒ A = 0.25B"
+      },
+      {
+       "t": "li",
+       "html": "A is 25% <b>more than</b> B ⇒ A = 1.25B"
+      },
+      {
+       "t": "p",
+       "html": "Misreading this single word is the most common wrong answer in the whole chapter. Read the sentence twice."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "1.2 The multiplying factor — your main tool"
+    },
+    {
+     "t": "p",
+     "html": "Beginners handle percentage changes by computing the change and then adding it. That is slow and it does not chain. Instead, convert every percentage change into a single number you <b>multiply by</b>. This is the multiplying factor, or MF."
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "MULTIPLYING FACTOR",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "An increase of x% → multiply by <b>(1 + x/100)</b>"
+      },
+      {
+       "t": "p",
+       "html": "A decrease of x% → multiply by <b>(1 − x/100)</b>"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "<b>Change</b>",
+       "<b>MF</b>",
+       "<b>Change</b>",
+       "<b>MF</b>"
+      ],
+      [
+       "+10%",
+       "1.1",
+       "−10%",
+       "0.9"
+      ],
+      [
+       "+20%",
+       "1.2",
+       "−20%",
+       "0.8"
+      ],
+      [
+       "+25%",
+       "1.25",
+       "−25%",
+       "0.75"
+      ],
+      [
+       "+50%",
+       "1.5",
+       "−50%",
+       "0.5"
+      ],
+      [
+       "+100%",
+       "2",
+       "−5%",
+       "0.95"
+      ]
+     ],
+     "head": true
+    },
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "WHY THE MF IS WORTH THE EFFORT",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Because changes then simply <b>multiply</b>. A 20% rise followed by a 25% fall followed by a 10% rise is just 1.2 × 0.75 × 1.1 = 0.99, i.e. a 1% net fall. Doing that by adding and subtracting takes three separate calculations and usually goes wrong."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "1.3 Percentage increase and decrease"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "FORMULA",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Percentage change = <b>(New − Old) / Old × 100</b>"
+      },
+      {
+       "t": "p",
+       "html": "The denominator is always the <b>original</b> value — the thing you are changing <i>from</i>."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 1",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "A quantity rises from 80 to 92. Find the percentage increase."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Change = 12. Base = 80. So 12/80 = 0.15 = <b>15%</b>."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "trap",
+     "title": "A RISE OF X% FOLLOWED BY A FALL OF X% DOES NOT RETURN YOU TO THE START",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Start with 100. Rise 20% → 120. Fall 20% → 96. You are 4% down, not level."
+      },
+      {
+       "t": "p",
+       "html": "Why? Because the 20% rise was taken on 100 but the 20% fall was taken on 120. <b>Different bases.</b> The general result: a rise of x% then a fall of x% always leaves you at <b>(100 − x</b><sup>2</sup><b>/100)%</b> of the original — always a net loss."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "1.4 Successive percentage changes"
+    },
+    {
+     "t": "p",
+     "html": "Two changes in a row, of a% then b%:"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "NET CHANGE FORMULA",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Net percentage change = <b>a + b + (ab/100)</b>"
+      },
+      {
+       "t": "p",
+       "html": "Use a negative sign for decreases. This is exactly the same thing as multiplying the MFs — use whichever you find faster."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 2",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "A shopkeeper marks his price up by 30% and then offers a 30% discount. What is his net gain or loss percent?"
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution (formula).</b> a = +30, b = −30. Net = 30 − 30 + (30 × −30)/100 = 0 − 9 = <b>9% loss</b>."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution (MF).</b> 1.30 × 0.70 = 0.91, which is 91% of the original ⇒ a 9% loss. Same answer, and this method extends to three or four changes without any extra formula."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "1.5 Changing the base — &quot;more than&quot; versus &quot;less than&quot;"
+    },
+    {
+     "t": "p",
+     "html": "This is the highest-value idea in the chapter, and it appears in some form in almost every arithmetic question CAT sets."
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "BASE CHANGE",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "If A is <b>x% more</b> than B, then B is <b>[ 100x / (100 + x) ] %</b> less than A."
+      },
+      {
+       "t": "p",
+       "html": "If A is <b>x% less</b> than B, then B is <b>[ 100x / (100 − x) ] %</b> more than A."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "DO NOT MEMORISE THESE FORMULAS — USE NUMBERS INSTEAD",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Just set the smaller quantity to a convenient number and compute directly."
+      },
+      {
+       "t": "p",
+       "html": "&quot;A&#x27;s salary is 20% less than B&#x27;s. By what percent is B&#x27;s more than A&#x27;s?&quot;"
+      },
+      {
+       "t": "p",
+       "html": "Let B = 100. Then A = 80. B is 20 more than A, on a base of 80 ⇒ 20/80 = <b>25%</b>."
+      },
+      {
+       "t": "p",
+       "html": "Ten seconds, no formula, no chance of picking the wrong one under pressure. Assume a value — usually 100 — for almost every percentage question that gives you no absolute numbers."
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "html": "The fraction shortcut you should actually memorise"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "THE 1/N RULE",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "If a quantity increases by <b>1/n</b> of itself, it must decrease by <b>1/(n+1)</b> to come back. If a quantity decreases by <b>1/n</b>, it must increase by <b>1/(n−1)</b> to come back."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "<b>Increase of</b>",
+       "<b>= percent</b>",
+       "<b>Reverse decrease</b>",
+       "<b>= percent</b>"
+      ],
+      [
+       "1/2",
+       "50%",
+       "1/3",
+       "33.33%"
+      ],
+      [
+       "1/3",
+       "33.33%",
+       "1/4",
+       "25%"
+      ],
+      [
+       "1/4",
+       "25%",
+       "1/5",
+       "20%"
+      ],
+      [
+       "1/5",
+       "20%",
+       "1/6",
+       "16.67%"
+      ],
+      [
+       "1/8",
+       "12.5%",
+       "1/9",
+       "11.11%"
+      ],
+      [
+       "1/10",
+       "10%",
+       "1/11",
+       "9.09%"
+      ]
+     ],
+     "head": true
+    },
+    {
+     "t": "h2",
+     "html": "1.6 Price, consumption and expenditure"
+    },
+    {
+     "t": "p",
+     "html": "The relationship <b>Expenditure = Price × Consumption</b> generates a whole family of CAT questions."
+    },
+    {
+     "t": "box",
+     "kind": "concept",
+     "title": "THE LOGIC",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "If expenditure must stay <b>fixed</b>, then Price × Consumption is constant. So if price is multiplied by 1.25, consumption must be multiplied by 1/1.25 = 0.8 — that is, cut by 20%."
+      },
+      {
+       "t": "p",
+       "html": "You never need a separate formula. Just write down the MFs and make them multiply to 1."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 3",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "The price of a commodity rises by 25%. By what percent must a family reduce its consumption so that its expenditure on the commodity does not change?"
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Price MF = 1.25. Need consumption MF = 1/1.25 = 0.8, which is a <b>20% reduction</b>."
+      },
+      {
+       "t": "p",
+       "html": "Or by the 1/n rule: a rise of 25% is a rise of 1/4, so the reverse is a fall of 1/5 = 20%."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 4",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "The price of rice increases by 25% and a family reduces its consumption by 10%. By what percent does its expenditure on rice change?"
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Expenditure MF = 1.25 × 0.90 = 1.125."
+      },
+      {
+       "t": "p",
+       "html": "That is 112.5% of before, so expenditure rises by <b>12.5%</b>."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "1.7 Percentage versus percentage point"
+    },
+    {
+     "t": "box",
+     "kind": "trap",
+     "title": "THESE ARE NOT THE SAME",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "A pass rate goes from 40% to 50%."
+      },
+      {
+       "t": "li",
+       "html": "It rose by <b>10 percentage points</b> (50 − 40)."
+      },
+      {
+       "t": "li",
+       "html": "It rose by <b>25 percent</b> (10 ÷ 40)."
+      },
+      {
+       "t": "p",
+       "html": "CAT and its data-interpretation sets exploit this difference deliberately. When a question says &quot;percentage points&quot;, it means simple subtraction. When it says &quot;percent&quot;, it means division by the original."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "1.8 Percentages of groups within groups"
+    },
+    {
+     "t": "p",
+     "html": "When a population splits into parts and each part has its own percentage, do not average the percentages. Weight them by the size of each part."
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 5",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "In a class, 60% of the students are boys. 25% of the boys and 40% of the girls wear glasses. What percentage of the whole class wears glasses?"
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Assume 100 students: 60 boys, 40 girls."
+      },
+      {
+       "t": "p",
+       "html": "Boys with glasses = 25% of 60 = 15."
+      },
+      {
+       "t": "p",
+       "html": "Girls with glasses = 40% of 40 = 16."
+      },
+      {
+       "t": "p",
+       "html": "Total = 31 out of 100 ⇒ <b>31%</b>."
+      },
+      {
+       "t": "p",
+       "html": "Note that the naive average of 25% and 40% is 32.5%, which is wrong. The answer leans towards 25% because there are more boys."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "1.9 Successive growth over several periods"
+    },
+    {
+     "t": "p",
+     "html": "If something grows at r% per period for n periods, the final value is"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "COMPOUND GROWTH",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Final = Initial × (1 + r/100)<sup>n</sup>"
+      },
+      {
+       "t": "p",
+       "html": "This is exactly the compound interest formula. Population growth, depreciation, revenue growth and compound interest are the same mathematics with different words."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 6",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "A town&#x27;s population grew by 10% in one year and 20% in the next, reaching 26,400. What was it two years ago?"
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Initial × 1.1 × 1.2 = 26400 ⇒ Initial × 1.32 = 26400 ⇒ Initial = <b>20,000</b>."
+      },
+      {
+       "t": "p",
+       "html": "Working <i>backwards</i> means dividing by the MFs. Beginners often subtract percentages instead, which gives 26400 ÷ 1.3 and is wrong."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "1.10 The two standard exam-shaped questions"
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 7 — the pass mark question",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "A student needs 40% to pass an exam. He scored 178 marks and failed by 22 marks. Find the maximum marks."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> &quot;Failed by 22&quot; means the pass mark is 178 + 22 = 200."
+      },
+      {
+       "t": "p",
+       "html": "200 is 40% of the maximum ⇒ maximum = 200 × 100/40 = <b>500</b>."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 8 — the election question",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "In a two-candidate election, the winner got 56% of the valid votes and won by 1,920 votes. Find the total number of valid votes."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> The loser got 44%. The margin is 56% − 44% = 12% of the total."
+      },
+      {
+       "t": "p",
+       "html": "12% of total = 1920 ⇒ total = 1920 × 100/12 = <b>16,000</b>."
+      },
+      {
+       "t": "p",
+       "html": "The trap is dividing 1920 by 56% or by 100%. The margin is always the <i>difference</i> of the two shares."
+      }
+     ]
+    }
+   ],
+   "title": "Percentages",
+   "practice_intro": [],
+   "after": [
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "THE HABITS TO CARRY INTO CHAPTER 2",
+     "example": false,
+     "children": [
+      {
+       "t": "oli",
+       "html": "1. Assume 100 whenever the question gives no absolute numbers."
+      },
+      {
+       "t": "oli",
+       "html": "2. Convert every percentage to a multiplying factor and multiply, never add."
+      },
+      {
+       "t": "oli",
+       "html": "3. Before computing anything, identify what the base of each percentage is. Most wrong answers in this chapter are right answers on the wrong base."
+      }
+     ]
+    }
+   ],
+   "sets": [
+    {
+     "name": "Warm-Up",
+     "note": "untimed",
+     "qs": [
+      {
+       "n": 1,
+       "q": "What is 35% of 480?",
+       "a": "35% = 7/20. (7/20) × 480 = 7 × 24 = <b>168</b>."
+      },
+      {
+       "n": 2,
+       "q": "45 is what percent of 180?",
+       "a": "(45/180) × 100 = (1/4) × 100 = <b>25%</b>."
+      },
+      {
+       "n": 3,
+       "q": "If 15% of a number is 54, what is the number?",
+       "a": "15% → 54, so 100% → 54 × (100/15) = 54 × 20/3 = <b>360</b>."
+      },
+      {
+       "n": 4,
+       "q": "Increase 250 by 12%.",
+       "a": "250 × 1.12 = <b>280</b>."
+      },
+      {
+       "n": 5,
+       "q": "Decrease 640 by 25%.",
+       "a": "640 × 0.75 = <b>480</b>. (25% is 1/4, so just remove a quarter: 640 − 160.)"
+      },
+      {
+       "n": 6,
+       "q": "A quantity rises from 80 to 92. Find the percentage increase.",
+       "a": "Change 12 on a base of 80 ⇒ 12/80 = <b>15%</b>."
+      },
+      {
+       "n": 7,
+       "q": "A price falls from 250 to 200. Find the percentage decrease.",
+       "a": "Change 50 on a base of 250 ⇒ 50/250 = 1/5 = <b>20%</b>."
+      },
+      {
+       "n": 8,
+       "q": "Express 5/8 as a percentage.",
+       "a": "5/8 = 0.625 = <b>62.5%</b>."
+      },
+      {
+       "n": 9,
+       "q": "A = 250 and B = 200. A is what percent more than B?",
+       "a": "Difference 50, base is B = 200 ⇒ 50/200 = <b>25% more</b>."
+      },
+      {
+       "n": 10,
+       "q": "Find 62.5% of 128.",
+       "a": "62.5% = 5/8. (5/8) × 128 = 5 × 16 = <b>80</b>."
+      }
+     ]
+    },
+    {
+     "name": "Medium",
+     "note": "track your time",
+     "qs": [
+      {
+       "n": 11,
+       "q": "The price of a commodity increases by 25%. By what percent must consumption be reduced so that expenditure remains unchanged?",
+       "a": "Price MF = 1.25, so consumption MF must be 1/1.25 = 0.8 ⇒ a <b>20% reduction</b>. <i>Faster:</i> +1/4 reverses as −1/5."
+      },
+      {
+       "n": 12,
+       "q": "A&#x27;s salary is 20% less than B&#x27;s. By what percent is B&#x27;s salary more than A&#x27;s?",
+       "a": "Let B = 100, so A = 80. B exceeds A by 20, on a base of 80 ⇒ <b>25%</b>."
+      },
+      {
+       "n": 13,
+       "q": "In an election between two candidates, the winner secured 56% of the valid votes and won by 1,920 votes. Find the total number of valid votes.",
+       "a": "Loser got 44%. Margin = 12% of total = 1920 ⇒ total = <b>16,000</b>."
+      },
+      {
+       "n": 14,
+       "q": "A number is increased by 20% and the result is then decreased by 20%. What is the net percentage change?",
+       "a": "MF = 1.2 × 0.8 = 0.96 ⇒ <b>4% decrease</b>."
+      },
+      {
+       "n": 15,
+       "q": "A town&#x27;s population rose by 10% in one year and by 20% in the next, reaching 26,400. Find the population two years earlier.",
+       "a": "Initial × 1.1 × 1.2 = 26400 ⇒ Initial × 1.32 = 26400 ⇒ <b>20,000</b>."
+      },
+      {
+       "n": 16,
+       "q": "If 40% of a number equals two-thirds of another number, find the ratio of the first number to the second.",
+       "a": "0.4a = (2/3)b ⇒ a/b = (2/3) ÷ (2/5) = (2/3) × (5/2) = 5/3 ⇒ <b>5: 3</b>."
+      },
+      {
+       "n": 17,
+       "q": "A student needs 40% marks to pass. He scored 178 and failed by 22 marks. Find the maximum marks.",
+       "a": "Pass mark = 178 + 22 = 200 = 40% of total ⇒ total = <b>500</b>."
+      },
+      {
+       "n": 18,
+       "q": "A shopkeeper raises his price by 30% and then offers a 30% discount on the raised price. Find his net percentage gain or loss.",
+       "a": "MF = 1.3 × 0.7 = 0.91 ⇒ <b>9% loss</b>."
+      },
+      {
+       "n": 19,
+       "q": "Two successive discounts of 20% and 10% are equivalent to a single discount of what percent?",
+       "a": "MF = 0.8 × 0.9 = 0.72, so the price paid is 72% of the marked price ⇒ single discount of <b>28%</b>. <i>Note:</i> not 30%. Discounts never simply add."
+      },
+      {
+       "n": 20,
+       "q": "In a class, 60% of the students are boys. 25% of the boys and 40% of the girls wear glasses. What percentage of the class wears glasses?",
+       "a": "Per 100 students: boys with glasses = 25% of 60 = 15; girls with glasses = 40% of 40 = 16. Total 31 ⇒ <b>31%</b>."
+      },
+      {
+       "n": 21,
+       "q": "x% of y is 60, and y% of z is 90. If z = 300, find x.",
+       "a": "y% of 300 = 90 ⇒ 3y = 90 ⇒ y = 30.<br>x% of 30 = 60 ⇒ 0.3x = 60 ⇒ <b>x = 200</b>.<br><i>Note:</i> a percentage above 100 is perfectly legal. Do not reject it as impossible."
+      },
+      {
+       "n": 22,
+       "q": "A person&#x27;s salary is reduced by 10%. By what percent must the reduced salary be raised to restore the original salary?",
+       "a": "Let the salary be 100 → reduced to 90. To get from 90 back to 100 needs a rise of 10 on a base of 90 ⇒ 10/90 = <b>11.11%</b>."
+      }
+     ]
+    },
+    {
+     "name": "Exam-Level",
+     "note": "2.5 minutes each, timed",
+     "qs": [
+      {
+       "n": 23,
+       "q": "The price of rice rises by 25% while a family cuts its consumption by 10%. By what percent does the family&#x27;s expenditure on rice change?",
+       "a": "Expenditure MF = 1.25 × 0.90 = 1.125 ⇒ expenditure rises by <b>12.5%</b>."
+      },
+      {
+       "n": 24,
+       "q": "Ravi spends 30% of his monthly income on rent, then 20% of what remains on food, and saves 40% of what is left after that. If he saves ₹8,400 a month, what is his monthly income?",
+       "a": "Let income = I.<br>After rent: 0.7I remains.<br>Food = 20% of 0.7I = 0.14I, so 0.56I remains.<br>Savings = 40% of 0.56I = 0.224I.<br>0.224I = 8400 ⇒ I = 8400/0.224 = <b>₹37,500</b>.<br><i>Trap:</i> the 20% and the 40% are on the <b>remaining</b> amount each time, not on the original income."
+      },
+      {
+       "n": 25,
+       "q": "A&#x27;s income is 25% more than B&#x27;s, and B&#x27;s income is 20% less than C&#x27;s. If C earns ₹12,000, what does A earn?",
+       "a": "B = 80% of 12000 = 9600. A = 125% of 9600 = <b>₹12,000</b>.<br><i>Note:</i> A ends up exactly equal to C, because 1.25 × 0.8 = 1. Spotting that saves all the arithmetic."
+      },
+      {
+       "n": 26,
+       "q": "A candidate scored 40% of the maximum marks and failed by 20 marks. Another scored 50% and got 10 marks more than the pass mark. Find the maximum marks and the pass mark.",
+       "a": "Let the maximum be T and the pass mark P.<br>0.4T + 20 = P and 0.5T − 10 = P.<br>So 0.4T + 20 = 0.5T − 10 ⇒ 30 = 0.1T ⇒ T = <b>300</b>, and P = 0.4(300) + 20 = <b>140</b>."
+      },
+      {
+       "n": 27,
+       "q": "The value of a machine depreciates by 10% of its value at the start of each year. After how many complete years will its value first fall below 65% of its original value?",
+       "a": "Value after n years = 0.9<sup>n</sup> of original.<br>0.9<sup>1</sup> = 0.900, 0.9<sup>2</sup> = 0.810, 0.9<sup>3</sup> = 0.729, 0.9<sup>4</sup> = 0.6561, 0.9<sup>5</sup> = 0.59049.<br>0.6561 is still above 0.65; 0.59049 is below. So it first drops below 65% after <b>5 years</b>. <i>Trap:</i> answering 3 or 4 by wrongly subtracting 10% four times from 100 (which would give 60%). Depreciation compounds — each year&#x27;s 10% is smaller than the last."
+      },
+      {
+       "n": 28,
+       "q": "When the numerator of a fraction is increased by 20% and its denominator is decreased by 10%, the fraction becomes 16/21. Find the original fraction.",
+       "a": "New fraction = (1.2n)/(0.9d) = (n/d) × (12/9) = (n/d) × (4/3).<br>So (n/d) × 4/3 = 16/21 ⇒ n/d = (16/21) × (3/4) = 48/84 = <b>4/7</b>."
+      },
+      {
+       "n": 29,
+       "q": "In a town, 65% of the people read newspaper A and 40% read newspaper B, while 25% read both. If 3,000 people read neither, find the population of the town.",
+       "a": "Read at least one = 65 + 40 − 25 = 80%.<br>Neither = 20% = 3000 ⇒ population = <b>15,000</b>."
+      },
+      {
+       "n": 30,
+       "q": "The price of an article is first increased by x% and then decreased by x%. The final price is 96% of the original. Find x.",
+       "a": "MF = (1 + x/100)(1 − x/100) = 1 − x<sup>2</sup>/10000.<br>Set equal to 0.96: x<sup>2</sup>/10000 = 0.04 ⇒ x<sup>2</sup> = 400 ⇒ <b>x = 20</b>.<br><i>Note:</i> this is the general result flagged in section 1.3 — the net loss is always x<sup>2</sup>/100 percent. Here 20<sup>2</sup>/100 = 4% loss, i.e. 96% remains. Recognising it turns a two-minute question into a ten-second one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "module": 1,
+   "num": 2,
+   "nodes": [
+    {
+     "t": "box",
+     "kind": "concept",
+     "title": "WHY THIS MATTERS",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "This is one of the most reliable scoring topics in QA — recent CATs have carried one to three questions from the profit-loss-and-interest bucket in almost every slot. The mathematics is nothing more than Chapter 1 applied to buying and selling. What makes people lose marks here is not difficulty, it is <b>keeping track of which number is the base</b>. Get that right and this chapter is free marks."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "2.1 The four quantities"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "<b>Term</b>",
+       "<b>Symbol</b>",
+       "<b>Meaning</b>"
+      ],
+      [
+       "<b>Cost Price</b>",
+       "CP",
+       "What the seller paid, including any transport, repairs or other costs incurred before selling."
+      ],
+      [
+       "<b>Marked Price</b>",
+       "MP",
+       "The price on the tag. Also called list price or printed price. Nobody necessarily pays this."
+      ],
+      [
+       "<b>Selling Price</b>",
+       "SP",
+       "What the buyer actually pays."
+      ],
+      [
+       "<b>Discount</b>",
+       "D",
+       "The reduction from MP to SP."
+      ]
+     ],
+     "head": true
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "THE ONE RULE THAT DECIDES EVERYTHING",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "<b>Profit and loss percentages are always on CP.</b>"
+      },
+      {
+       "t": "p",
+       "html": "<b>Discount percentages are always on MP.</b>"
+      },
+      {
+       "t": "p",
+       "html": "Two different bases in the same question. Every trap in this chapter is built on confusing them."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "2.2 Profit and loss"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "CORE FORMULAS",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Profit = SP − CP Loss = CP − SP"
+      },
+      {
+       "t": "p",
+       "html": "Profit% = <b>(SP − CP)/CP × 100</b> Loss% = <b>(CP − SP)/CP × 100</b>"
+      },
+      {
+       "t": "p",
+       "html": "In multiplying-factor form, which is what you should actually use:"
+      },
+      {
+       "t": "p",
+       "html": "<b>SP = CP × (1 + p/100)</b> for a profit of p%"
+      },
+      {
+       "t": "p",
+       "html": "<b>SP = CP × (1 − l/100)</b> for a loss of l%"
+      },
+      {
+       "t": "p",
+       "html": "And going backwards: <b>CP = SP ÷ (multiplying factor)</b>."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 1",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "By selling an article for ₹720 a man loses 10%. At what price should he sell it to gain 10%?"
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> A 10% loss means SP = 0.9 × CP."
+      },
+      {
+       "t": "p",
+       "html": "So CP = 720 ÷ 0.9 = 800."
+      },
+      {
+       "t": "p",
+       "html": "For a 10% gain, SP = 800 × 1.1 = <b>₹880</b>."
+      },
+      {
+       "t": "p",
+       "html": "<b>The mistake to avoid:</b> adding 20% to 720 to get 864. You cannot move from a loss percentage to a profit percentage directly, because both are measured on the CP, and you do not know the CP until you compute it. <i>Always find the CP first.</i>"
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "trap",
+     "title": "NEVER TAKE A PERCENTAGE OF THE SELLING PRICE BY ACCIDENT",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "&quot;A profit of 20%&quot; means 20% of what he <b>paid</b>, not 20% of what he charged. If a question says &quot;profit is 20% of the selling price&quot;, that is a different and deliberately unusual statement — convert it before using it (see Example 5)."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "2.3 Marked price and discount"
+    },
+    {
+     "t": "p",
+     "html": "A shopkeeper typically does three things in sequence:"
+    },
+    {
+     "t": "p",
+     "html": "<b>CP —(mark up by m%)→ MP —(discount d%)→ SP</b>"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "THE CHAIN",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "<b>SP = CP × (1 + m/100) × (1 − d/100)</b>"
+      },
+      {
+       "t": "p",
+       "html": "Equivalently, the standard textbook form: <b>CP(100 + p) = MP(100 − d)</b>"
+      },
+      {
+       "t": "p",
+       "html": "where p is the resulting profit percent."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 2",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "A shopkeeper marks his goods 40% above cost price and then allows a discount of 25%. Find his profit percent."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Take CP = 100 (always assume 100 when no numbers are given)."
+      },
+      {
+       "t": "p",
+       "html": "MP = 140. SP = 75% of 140 = 105."
+      },
+      {
+       "t": "p",
+       "html": "Profit = 5 on a CP of 100 ⇒ <b>5% profit</b>."
+      },
+      {
+       "t": "p",
+       "html": "Or in one line: MF = 1.40 × 0.75 = 1.05."
+      },
+      {
+       "t": "p",
+       "html": "Notice that a 40% markup with a 25% discount does <i>not</i> give 15% profit. The markup is on 100 and the discount is on 140 — different bases."
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "html": "Successive discounts"
+    },
+    {
+     "t": "p",
+     "html": "Discounts applied one after another multiply, exactly like the percentage changes in Chapter 1. They never add."
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 3",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "Successive discounts of 20%, 10% and 5% are equivalent to what single discount?"
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> MF = 0.80 × 0.90 × 0.95 = 0.684."
+      },
+      {
+       "t": "p",
+       "html": "The customer pays 68.4% of the marked price, so the single equivalent discount is <b>31.6%</b>."
+      },
+      {
+       "t": "p",
+       "html": "Not 35%. A chain of discounts is always <i>less</i> generous than the sum of its parts, because each later discount applies to an already-reduced amount."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "2.4 The same-selling-price trap"
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "A RESULT WORTH MEMORISING",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "If two articles are sold at the <b>same selling price</b>, one at a gain of x% and the other at a loss of x%, the trader always makes a <b>net loss</b> of"
+      },
+      {
+       "t": "p",
+       "html": "<b>x</b><sup>2</sup><b>/100 percent</b>"
+      },
+      {
+       "t": "p",
+       "html": "It is a loss regardless of the value of x. There is never a break-even."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 4",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "A man sells two articles at ₹990 each. On one he gains 10% and on the other he loses 10%. Find his overall gain or loss percent."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution using the formula.</b> Loss = 10<sup>2</sup>/100 = <b>1% loss</b>."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution from first principles</b> (do this once so you trust the formula):"
+      },
+      {
+       "t": "p",
+       "html": "First article: 990 = 1.1 × CP1 ⇒ CP1 = 900."
+      },
+      {
+       "t": "p",
+       "html": "Second article: 990 = 0.9 × CP2 ⇒ CP2 = 1100."
+      },
+      {
+       "t": "p",
+       "html": "Total CP = 2000, total SP = 1980. Loss = 20 on 2000 = 1%. ✓"
+      },
+      {
+       "t": "p",
+       "html": "<b>Why it is always a loss:</b> to lose 10% and still reach ₹990 you must have paid <i>more</i> than you paid on the article you gained on. The bigger cost sits on the losing side every time."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "2.5 Profit measured on SP instead of CP"
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 5",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "If a trader&#x27;s profit is 25% of the selling price, what is his profit as a percentage of cost price?"
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Let SP = 100. Then profit = 25, so CP = 75."
+      },
+      {
+       "t": "p",
+       "html": "Profit as a percent of CP = 25/75 = <b>33.33%</b>."
+      },
+      {
+       "t": "p",
+       "html": "This is exactly the base-change idea from Chapter 1. Setting the stated base to 100 makes it a two- line question."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "2.6 Goods-based comparisons"
+    },
+    {
+     "t": "p",
+     "html": "CAT likes to state profit in terms of quantities rather than money."
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 6",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "The cost price of 20 articles equals the selling price of 16 articles. Find the profit percent."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Let each article cost ₹1, so 20 articles cost ₹20."
+      },
+      {
+       "t": "p",
+       "html": "That ₹20 is the selling price of 16 articles ⇒ SP per article = 20/16 = 1.25."
+      },
+      {
+       "t": "p",
+       "html": "CP per article = 1. Profit = 0.25 on 1 ⇒ <b>25%</b>."
+      },
+      {
+       "t": "p",
+       "html": "<b>Shortcut:</b> whenever CP of <i>a</i> articles = SP of <i>b</i> articles, profit% = <b>(a − b)/b × 100</b>. Here (20−16)/16 = 25%."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "2.7 The dishonest dealer"
+    },
+    {
+     "t": "box",
+     "kind": "concept",
+     "title": "THE IDEA",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "A dealer claims to sell at cost price, but hands over less than he charges for — using an 900 g weight while calling it a kilogram. His profit comes entirely from the goods he did not give."
+      },
+      {
+       "t": "p",
+       "html": "Think of it in terms of <b>what it cost him</b> versus <b>what he collected</b>. He collected the price of 1000 g but it cost him only 900 g of stock."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "formula",
+     "title": "FALSE WEIGHT FORMULA",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "If a dealer sells at cost price but gives W′ grams while charging for W grams:"
+      },
+      {
+       "t": "p",
+       "html": "<b>Gain% = (W − W′) / W′ × 100</b>"
+      },
+      {
+       "t": "p",
+       "html": "Note the denominator is the <b>false (smaller) weight</b>, because that is what the goods actually cost him."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 7",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "A dealer professes to sell at cost price but uses a 900 g weight in place of a kilogram. Find his profit percent."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> Gain% = (1000 − 900)/900 × 100 = 100/900 × 100 = <b>11.11%</b>."
+      },
+      {
+       "t": "p",
+       "html": "<b>Sanity check with money.</b> Suppose stock costs ₹1 per gram. He gives 900 g, so his cost is ₹900. He charges for 1000 g at cost price, i.e. ₹1000. Profit = 100 on a cost of 900 = 11.11%. ✓"
+      },
+      {
+       "t": "p",
+       "html": "The wrong answer is 10%, which comes from dividing by 1000. Divide by what it <i>cost</i> him."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "WHEN CHEATING IS COMBINED WITH A MARKUP",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "If a dealer both marks up and cheats on weight, simply multiply the two effects. Marking up by 20% <i>and</i> giving 800 g per kilogram:"
+      },
+      {
+       "t": "p",
+       "html": "cost = 800 units, collected = 1000 × 1.2 = 1200 units ⇒ profit = 400/800 = <b>50%</b>."
+      }
+     ]
+    },
+    {
+     "t": "h2",
+     "html": "2.8 Costs that are not the purchase price"
+    },
+    {
+     "t": "box",
+     "kind": "trap",
+     "title": "OVERHEADS BELONG IN THE CP",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "If a man buys an article for ₹1,200 and spends ₹200 on repairs, his cost price is <b>₹1,400</b>, not ₹1,200. Transport, repairs, packaging and labour all go into CP before any percentage is applied. Questions add these specifically to see whether you notice."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "example",
+     "title": "Example 8",
+     "example": true,
+     "children": [
+      {
+       "t": "p",
+       "html": "A man buys an article for ₹1,200, spends ₹200 on repairs, and sells it for ₹1,680. Find his profit percent."
+      },
+      {
+       "t": "p",
+       "html": "<b>Solution.</b> CP = 1200 + 200 = 1400. Profit = 1680 − 1400 = 280."
+      },
+      {
+       "t": "p",
+       "html": "280/1400 = <b>20%</b>. (Using 1200 as the base would wrongly give 40%.)"
+      }
+     ]
+    }
+   ],
+   "title": "Profit, Loss &amp; Discount",
+   "practice_intro": [],
+   "after": [
+    {
+     "t": "box",
+     "kind": "shortcut",
+     "title": "CHAPTER CHECKLIST",
+     "example": false,
+     "children": [
+      {
+       "t": "p",
+       "html": "Before you move on, make sure you can do all of these without looking anything up:"
+      },
+      {
+       "t": "oli",
+       "html": "1. Convert between CP, MP and SP in either direction using multiplying factors."
+      },
+      {
+       "t": "oli",
+       "html": "2. State, without hesitation, which base a given percentage sits on."
+      },
+      {
+       "t": "oli",
+       "html": "3. Recall that same-SP with ±x% is always an x<sup>2</sup>/100 percent loss."
+      },
+      {
+       "t": "oli",
+       "html": "4. Handle a false-weight question by comparing what it cost him with what he collected."
+      },
+      {
+       "t": "oli",
+       "html": "5. Remember to fold repairs, transport and other overheads into the CP."
+      }
+     ]
+    }
+   ],
+   "sets": [
+    {
+     "name": "Warm-Up",
+     "note": "untimed",
+     "qs": [
+      {
+       "n": 1,
+       "q": "CP = ₹400 and SP = ₹500. Find the profit percent.",
+       "a": "Profit = 100 on a CP of 400 ⇒ 100/400 = <b>25%</b>."
+      },
+      {
+       "n": 2,
+       "q": "CP = ₹250 and the profit is 20%. Find the SP.",
+       "a": "250 × 1.2 = <b>₹300</b>."
+      },
+      {
+       "n": 3,
+       "q": "SP = ₹660 at a profit of 10%. Find the CP.",
+       "a": "CP = 660 ÷ 1.1 = <b>₹600</b>."
+      },
+      {
+       "n": 4,
+       "q": "CP = ₹800 and SP = ₹720. Find the loss percent.",
+       "a": "Loss = 80 on a CP of 800 ⇒ <b>10%</b>."
+      },
+      {
+       "n": 5,
+       "q": "MP = ₹1,200 with a discount of 15%. Find the SP.",
+       "a": "1200 × 0.85 = <b>₹1,020</b>."
+      },
+      {
+       "n": 6,
+       "q": "MP = ₹500 and SP = ₹400. Find the discount percent.",
+       "a": "Discount = 100 on an MP of 500 ⇒ <b>20%</b>."
+      },
+      {
+       "n": 7,
+       "q": "An article costing ₹150 is sold at a loss of 12%. Find the SP.",
+       "a": "150 × 0.88 = <b>₹132</b>."
+      },
+      {
+       "n": 8,
+       "q": "An article is sold for ₹480 at a loss of 20%. Find the CP.",
+       "a": "CP = 480 ÷ 0.8 = <b>₹600</b>."
+      },
+      {
+       "n": 9,
+       "q": "Successive discounts of 10% and 20% are given on a marked price of ₹1,000. Find the SP.",
+       "a": "1000 × 0.9 × 0.8 = <b>₹720</b>."
+      },
+      {
+       "n": 10,
+       "q": "A trader buys an article for ₹80 and marks it at ₹120. Find the markup percent.",
+       "a": "Markup = 40 on a CP of 80 ⇒ <b>50%</b>."
+      }
+     ]
+    },
+    {
+     "name": "Medium",
+     "note": "track your time",
+     "qs": [
+      {
+       "n": 11,
+       "q": "A shopkeeper marks his goods 40% above cost price and allows a discount of 25%. Find his profit percent.",
+       "a": "MF = 1.40 × 0.75 = 1.05 ⇒ <b>5% profit</b>."
+      },
+      {
+       "n": 12,
+       "q": "By selling an article for ₹720 a man loses 10%. At what price must he sell it to gain 10%?",
+       "a": "CP = 720 ÷ 0.9 = 800. Required SP = 800 × 1.1 = <b>₹880</b>."
+      },
+      {
+       "n": 13,
+       "q": "A man sells two articles at ₹990 each, gaining 10% on one and losing 10% on the other. Find his overall gain or loss percent.",
+       "a": "Standard result: loss = x<sup>2</sup>/100 = 100/100 = <b>1% loss</b>.<br>Check: CP1 = 990/1.1 = 900, CP2 = 990/0.9 = 1100. Total CP 2000 against total SP 1980."
+      },
+      {
+       "n": 14,
+       "q": "The cost price of 20 articles equals the selling price of 16 articles. Find the profit percent.",
+       "a": "CP of 20 = SP of 16, so SP/CP per article = 20/16 = 1.25 ⇒ <b>25%</b>."
+      },
+      {
+       "n": 15,
+       "q": "A dealer professes to sell at cost price but uses a 900 g weight in place of a kilogram. Find his profit percent.",
+       "a": "(1000 − 900)/900 × 100 = <b>11.11%</b>."
+      },
+      {
+       "n": 16,
+       "q": "A shopkeeper allows a 20% discount and still makes a 20% profit. If the cost price is ₹400, find the marked price.",
+       "a": "SP = 400 × 1.2 = 480. Since SP = 0.8 × MP, MP = 480 ÷ 0.8 = <b>₹600</b>."
+      },
+      {
+       "n": 17,
+       "q": "After a discount of 25%, an article sells for ₹1,350. Find the marked price.",
+       "a": "MP = 1350 ÷ 0.75 = <b>₹1,800</b>."
+      },
+      {
+       "n": 18,
+       "q": "A man buys an article for ₹1,200, spends ₹200 on repairs and sells it for ₹1,680. Find his profit percent.",
+       "a": "CP = 1200 + 200 = 1400. Profit = 280 ⇒ 280/1400 = <b>20%</b>."
+      },
+      {
+       "n": 19,
+       "q": "If a trader&#x27;s profit is 25% of the selling price, what is his profit as a percentage of the cost price?",
+       "a": "Let SP = 100 ⇒ profit 25, CP 75. Profit on CP = 25/75 = <b>33.33%</b>."
+      },
+      {
+       "n": 20,
+       "q": "Successive discounts of 20%, 10% and 5% are equivalent to a single discount of what percent?",
+       "a": "MF = 0.80 × 0.90 × 0.95 = 0.684 ⇒ single discount of <b>31.6%</b>."
+      },
+      {
+       "n": 21,
+       "q": "A trader buys 60 kg of rice at ₹40 per kg and 40 kg at ₹50 per kg, mixes them and sells the whole lot at ₹55 per kg. Find his profit percent.",
+       "a": "Total CP = (60 × 40) + (40 × 50) = 2400 + 2000 = ₹4,400.<br>Total SP = 100 × 55 = ₹5,500. Profit = 1100/4400 = <b>25%</b>."
+      },
+      {
+       "n": 22,
+       "q": "An article is sold at a profit of 20%. If both the cost price and the selling price had been ₹100 less, the profit would have been 25%. Find the original cost price.",
+       "a": "Let CP = C, so SP = 1.2C.<br>New condition: (1.2C − 100) = 1.25(C − 100)<br>1.2C − 100 = 1.25C − 125 ⇒ 25 = 0.05C ⇒ <b>C = ₹500</b>.<br>Check: CP 500, SP 600. Reduce both by 100: 400 and 500 ⇒ profit 100/400 = 25%. ✓"
+      }
+     ]
+    },
+    {
+     "name": "Exam-Level",
+     "note": "2.5 minutes each, timed",
+     "qs": [
+      {
+       "n": 23,
+       "q": "A shopkeeper marks his goods x% above cost price and then gives a discount of x%. If his overall loss is 4%, find x.",
+       "a": "MF = (1 + x/100)(1 − x/100) = 1 − x<sup>2</sup>/10000.<br>A 4% loss means MF = 0.96 ⇒ x<sup>2</sup>/10000 = 0.04 ⇒ x<sup>2</sup> = 400 ⇒ <b>x = 20</b>.<br><i>Note:</i> marking up x% and discounting x% always loses you x<sup>2</sup>/100 percent — the same structure as the same-SP result in section 2.4."
+      },
+      {
+       "n": 24,
+       "q": "A retailer buys 100 pens. He sells 60 of them at a profit of 20% and the remaining 40 at a loss of 10%. His overall profit is ₹280. Find the cost price of one pen.",
+       "a": "Let the cost of one pen be c.<br>Profit from the 60 sold at +20% = 60 × 0.2c = 12c.<br>Loss from the 40 sold at −10% = 40 × 0.1c = 4c.<br>Net = 12c − 4c = 8c = 280 ⇒ <b>c = ₹35</b>."
+      },
+      {
+       "n": 25,
+       "q": "Dealer A marks an article at ₹1,200 and offers successive discounts of 20% and 10%. Dealer B marks the same article at ₹1,150 and offers a single discount of 25%. Which dealer is cheaper, and by how much?",
+       "a": "Dealer A: 1200 × 0.8 × 0.9 = ₹864.<br>Dealer B: 1150 × 0.75 = ₹862.50.<br><b>Dealer B is cheaper by ₹1.50</b>.<br><i>Note:</i> A&#x27;s &quot;20% and 10%&quot; looks like 30% off but is only 28% off — which is why the higher-marked article can still end up dearer."
+      },
+      {
+       "n": 26,
+       "q": "A dishonest dealer marks up his goods by 20% above cost price and additionally uses a weight of 800 g in place of a kilogram, offering no discount. Find his overall profit percent.",
+       "a": "Take the cost of stock as ₹1 per gram.<br>He hands over 800 g, so his cost is ₹800.<br>He charges for 1000 g marked up 20%, so he collects 1000 × 1.2 = ₹1,200.<br>Profit = 400 on a cost of 800 ⇒ <b>50%</b>."
+      },
+      {
+       "n": 27,
+       "q": "A man sold two houses for ₹9,60,000 each. On the first he gained 20% and on the second he lost 20%. Find his overall gain or loss in rupees.",
+       "a": "CP1 = 960000 ÷ 1.2 = ₹8,00,000.<br>CP2 = 960000 ÷ 0.8 = ₹12,00,000.<br>Total CP = ₹20,00,000 against total SP = ₹19,20,000 ⇒ <b>a loss of ₹80,000</b> (which is 4%, i.e. 20<sup>2</sup>/100, as expected)."
+      },
+      {
+       "n": 28,
+       "q": "The marked price of an article is 50% above its cost price. What is the maximum discount percent the shopkeeper can offer while still making a profit of at least 20%?",
+       "a": "Let CP = 100, so MP = 150.<br>To keep a 20% profit, SP must be at least 120.<br>Discount = (150 − 120)/150 = 30/150 = <b>20%</b>.<br><i>Trap:</i> answering 30%, by treating the ₹30 gap as a percentage of the cost price rather than of the marked price."
+      },
+      {
+       "n": 29,
+       "q": "A trader gives a 10% discount on the marked price and makes a 20% profit. If his cost price now rises by 20% while he keeps the same marked price and the same discount, what will his new profit percent be?",
+       "a": "Let the original CP = 100, so SP = 120.<br>Since SP = 0.9 × MP, MP = 120 ÷ 0.9 = 133.33.<br>The MP and the discount are unchanged, so the SP stays at 120.<br>The new CP = 120. Profit = 120 − 120 = 0 ⇒ <b>0% profit — he exactly breaks even</b>."
+      },
+      {
+       "n": 30,
+       "q": "A shopkeeper sells an article at a loss of 10%. Had he sold it for ₹90 more, he would have made a profit of 12.5%. Find the cost price.",
+       "a": "Let CP = C. Then 1.125C − 0.9C = 90 ⇒ 0.225C = 90 ⇒ <b>C = ₹400</b>.<br>Check: selling at 360 is a 10% loss; 360 + 90 = 450, which is a 12.5% profit on 400. ✓"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
