@@ -5,6 +5,9 @@ import { breadcrumbs, canonicalPaperId, jsonLd, pageMeta, shortTitle } from '@/l
 import { readPaper } from '@/lib/server-papers';
 import { seoHtml } from '@/lib/html';
 import { abs } from '@/lib/site';
+import QuestionCard from '@/components/QuestionCard';
+import PaperTabs from '@/components/PaperTabs';
+import { qid, topicOf } from '@/lib/topics';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -27,7 +30,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   });
 }
 
-const optLabel = (i: number) => String(i + 1);
 
 export default async function PaperAnswers({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -52,20 +54,17 @@ export default async function PaperAnswers({ params }: { params: Promise<{ id: s
 
   return (
     <main className="page">
-      <p className="crumbs"><Link href="/">Home</Link> › <Link href="/papers/">Question papers</Link> › {t}</p>
+      <p className="crumbs"><Link href="/">Home</Link> › <Link href="/papers/">Papers</Link> › {t}</p>
       <h1>{t} Question Paper with Answers</h1>
       <p className="sub">
         All {m.total} questions from {t}, held on {YEAR_INFO[m.year].date} and conducted by {YEAR_INFO[m.year].iim}, with the official answer key.
         Format: {YEAR_INFO[m.year].format}. {m.note ? `${m.note}.` : ''}
       </p>
-      <div className="cta">
-        <Link className="btn primary" href={`/test/${id}/`}>Take {t} as a timed mock test</Link>
-        <Link className="btn" href={`/percentile/${m.year}/`}>CAT {m.year} score vs percentile</Link>
-      </div>
+      <PaperTabs id={id} on="answers" />
       <nav className="toc" aria-label="Sections">
         {P.sections.map((s, i) => <a key={i} className="chip" href={`#${s.short.toLowerCase()}`}>{s.short} · {P.questions.filter(q => q.sec === i).length} questions</a>)}
       </nav>
-      <p className="note">Answers are hidden: open &ldquo;Show answer&rdquo; under each question. Marking: +3 correct, −1 wrong multiple-choice, no negative marking for type-in (TITA) answers.</p>
+      <p className="note">Answer any question and press &ldquo;Check answer&rdquo;, or open &ldquo;Show answer&rdquo;. Your results count towards your topic accuracy on the dashboard. Marking: +3 correct, −1 wrong multiple-choice, no negative marking for type-in (TITA) answers.</p>
 
       {P.sections.map((s, si) => (
         <section key={si} id={s.short.toLowerCase()} className="card">
@@ -84,21 +83,8 @@ export default async function PaperAnswers({ params }: { params: Promise<{ id: s
                     <div dangerouslySetInnerHTML={{ __html: seoHtml(P.groups[g!], `${t} ${s.short} ${si === 0 ? 'passage' : 'set'} for questions ${members[0].n}–${members[members.length - 1].n}`) }} />
                   </div>
                 )}
-                <article className="qa" id={`q${q.n}`}>
-                  <h3>Question {q.n} <span className="note">· {q.type === 'mcq' ? 'Multiple choice' : 'Type in the answer (TITA)'}</span></h3>
-                  <div className="stem" dangerouslySetInnerHTML={{ __html: seoHtml(q.stem, alt) }} />
-                  {q.type === 'mcq' && (
-                    <div className="opts">
-                      {q.opts.map((o, i) => (
-                        <div key={i} className="opt"><span className="k">{optLabel(i)}</span><span dangerouslySetInnerHTML={{ __html: seoHtml(o, `${alt} option ${optLabel(i)}`).replace(/^<p>|<\/p>$/g, '') }} /></div>
-                      ))}
-                    </div>
-                  )}
-                  <details className="ans">
-                    <summary>Show answer</summary>
-                    <p>Correct answer: <b>{q.type === 'mcq' ? `Option ${optLabel(q.ans as number)}` : String(q.ans)}</b></p>
-                  </details>
-                </article>
+                <QuestionCard q={q} id={qid(id, q.n)} topic={topicOf(id, q)} alt={alt}
+                  heading={<>Question {q.n}</>} />
               </div>
             );
           })}
@@ -108,6 +94,7 @@ export default async function PaperAnswers({ params }: { params: Promise<{ id: s
       <div className="cta">
         <Link className="btn primary" href={`/test/${id}/`}>Attempt {t} as a mock test</Link>
         <Link className="btn" href="/papers/">More CAT previous year papers</Link>
+        <Link className="btn" href={`/percentile/${m.year}/`}>CAT {m.year} score vs percentile</Link>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(resource)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([['Home', '/'], ['Question papers', '/papers/'], [t, `/papers/${id}/`]], abs))} />

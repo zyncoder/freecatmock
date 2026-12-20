@@ -69,3 +69,18 @@ export const SOURCES = [
   ['Careers360 — CAT score vs percentile', 'https://bschool.careers360.com/articles/cat-score-vs-percentile-2025-2024-2023-2022-2021-2020-what-marks-percentile-conversion-expected-this-year'],
   ['HitBullseye — CAT 2017 analysis', 'https://mba.hitbullseye.com/CAT/CAT-2017-Analysis.php'],
 ] as const;
+
+/** Marks needed for a target percentile on a year's scale (inverse of estimatePercentile). */
+export function marksFor(year: number, pct: number): number {
+  const a = MODELS[year].anchors;
+  if (pct <= a[0].pct) return 0;
+  for (let i = 1; i < a.length; i++) {
+    if (pct <= a[i].pct) {
+      const lo = a[i - 1], hi = a[i];
+      return Math.round(lo.marks + ((pct - lo.pct) / (hi.pct - lo.pct)) * (hi.marks - lo.marks));
+    }
+  }
+  return a[a.length - 1].marks;
+}
+
+export const GOALS = [80, 90, 95, 98, 99, 99.5];

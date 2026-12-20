@@ -6,6 +6,13 @@ import { BASE, type PaperMeta } from '@/lib/papers';
 import { loadAttempt, saveAttempt } from '@/lib/storage';
 import { grade, points, type Grade } from '@/lib/scoring';
 import PercentileCard from './PercentileCard';
+import PaperTabs from './PaperTabs';
+import { qid, topicById, topicOf, TOPIC_LIST, type TopicId } from '@/lib/topics';
+import { loadProgress, recordAnswers, visit as visitPage } from '@/lib/progress';
+import { marksFor } from '@/lib/percentile';
+
+const SEC_KEYS = ['varc', 'dilr', 'qa'];
+const storeKey = (id: string, a: { only?: number }) => (a.only !== undefined ? `${id}:s${a.only}` : id);
 
 type View = 'start' | 'exam' | 'results';
 type Modal = { title: string; body: string; ok?: () => void; alertOnly?: boolean } | null;
@@ -26,7 +33,10 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
   const [S, setS] = useState<Attempt | null>(null);
   const [saved, setSaved] = useState<Attempt | null>(null);
   const [view, setView] = useState<View>('start');
-  const [mode, setMode] = useState<'exam' | 'practice'>('exam');
+  const [mode, setMode] = useState<'exam' | 'practice' | 'section'>('exam');
+  const [pick, setPick] = useState(0);
+  const [noResult, setNoResult] = useState(false);
+  const [savedSec, setSavedSec] = useState<(Attempt | null)[]>([]);
   const [modal, setModal] = useState<Modal>(null);
   const [zoom, setZoom] = useState<{ src: string; w: number } | null>(null);
   const [sideOpen, setSideOpen] = useState(false);
@@ -46,7 +56,16 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
         const fix = (h: string) => h.replace(/src="img\//g, `src="${BASE}/img/`);
         p.questions.forEach(q => { q.stem = fix(q.stem); q.opts = q.opts.map(fix); });
         for (const g in p.groups) p.groups[g] = fix(p.groups[g]);
-        if (live) { setP(p); setSaved(loadAttempt(meta.id)); }
+        if (!live) return;
+        setP(p);
+        const full = loadAttempt(meta.id);
+        setSaved(full);
+        setSavedSec(p.sections.map((_, i) => loadAttempt(`${meta.id}:s${i}`)));
+        // deep links: ?section=varc opens a single-section mock, ?view=result the last result
+        const qs = new URLSearchParams(window.location.search);
+        const sec = SEC_KEYS.indexOf((qs.get('section') || '').toLowerCase());
+        if (sec >= 0 && sec < p.sections.length) { setMode('section'); setPick(sec); }
+        if (qs.get('view') === 'result') { if (full?.finished) { setS(full); setView('results'); } else setNoResult(true); }
       })
       .catch(() => live && setErr(true));
     return () => { live = false; };
@@ -56,7 +75,8 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
   const secQs = useCallback((s: number) => QS.filter(q => q.sec === s), [QS]);
 
   // persist every change
-  useEffect(() => { if (S) saveAttempt(meta.id, S); }, [S, meta.id]);
+  useEffect(() => { if (S) saveAttempt(storeKey(meta.id, S), S); }, [S, meta.id]);
+  useEffect(() => { visitPage(`/test/${meta.id}/`, summary.h1); }, [meta.id, summary.h1]);
   // the exam screen takes the whole window: hide the site sidebar while it is open
   useEffect(() => {
     document.body.classList.toggle('exam-on', view === 'exam');
@@ -78,10 +98,12 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
     return visit(x, x.cur);
   };
 
-  const fresh = (m: 'exam' | 'practice'): Attempt => ({
-    mode: m, cur: 0, sec: 0, resp: {}, status: {},
-    left: P!.sections.map(x => x.mins * 60), done: P!.sections.map(() => false),
+  // a single-section attempt is an exam-mode attempt with the other sections already closed
+  const fresh = (m: 'exam' | 'practice' | 'section', only?: number): Attempt => ({
+    mode: m === 'practice' ? 'practice' : 'exam', cur: 0, sec: 0, resp: {}, status: {},
+    left: P!.sections.map(x => x.mins * 60), done: P!.sections.map((_, i) => m === 'section' && i !== only),
     started: Date.now(), finished: false,
+    ...(m === 'section' ? { only } : {}),
   });
 
   const finish = useCallback((a: Attempt) => {
@@ -145,17 +167,31 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
   const results = useMemo(() => {
     if (!P || !S || view !== 'results') return null;
     let tot = 0, ok = 0, att = 0;
-    const rows = P.sections.map((sec, s) => {
+    const scope = S.only !== undefined ? [S.only] : P.sections.map((_, i) => i);
+    const rows = scope.map(s => {
+      const sec = P.sections[s];
       let sc = 0, c = 0, w = 0, sk = 0;
       secQs(s).forEach(x => { const g = grade(x, S); sc += points(x, g); if (g === 'ok') c++; else if (g === 'bad') w++; else sk++; });
       tot += sc; ok += c; att += c + w;
       return { name: sec.name, short: sec.short, c, w, sk, sc };
     });
-    return { rows, tot, ok, att };
-  }, [P, S, view, secQs]);
+    const qs = QS.filter(x => scope.includes(x.sec));
+    // per-topic breakdown for this attempt
+    const byTopic: Record<string, { ok: number; bad: number; skip: number }> = {};
+    qs.forEach(x => { const t = topicOf(meta.id, x), g = grade(x, S); (byTopic[t] ??= { ok: 0, bad: 0, skip: 0 })[g]++; });
+    const topics = TOPIC_LIST.filter(t => byTopic[t.id]).map(t => {
+      const b = byTopic[t.id], n = b.ok + b.bad;
+      return { t, ...b, acc: n ? b.ok / n : null };
+    });
+    return { rows, tot, ok, att, qs, topics, max: qs.length * 3 };
+  }, [P, S, view, secQs, QS, meta.id]);
   useEffect(() => {
-    if (results && S && S.score !== results.tot) setS({ ...S, score: results.tot });
-  }, [results, S]);
+    if (!results || !S) return;
+    if (S.score !== results.tot || !S.logged) {
+      if (!S.logged) recordAnswers(results.qs.map(x => ({ id: qid(meta.id, x.n), g: grade(x, S), t: topicOf(meta.id, x) })), 'mock');
+      setS({ ...S, score: results.tot, logged: true });
+    }
+  }, [results, S, meta.id]);
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setZoom(null); };
@@ -197,12 +233,16 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
   );
 
   if (view === 'start' || !S) {
-    const n = saved ? Object.keys(saved.resp).length : 0;
+    const isSec = mode === 'section';
+    const cur = isSec ? savedSec[pick] ?? null : saved;
+    const n = cur ? Object.keys(cur.resp).length : 0;
     return (
       <main className="page">
-        <p className="crumbs"><Link href="/">Dashboard</Link> › Mock test</p>
+        <p className="crumbs"><Link href="/">Dashboard</Link> › <Link href="/papers/">Papers</Link> › {summary.h1.replace(/ Mock Test$/, '')}</p>
         <h1>{summary.h1}</h1>
         <p className="sub">{summary.source}</p>
+        <PaperTabs id={meta.id} on="mock" />
+        {noResult && <p className="card" style={{ padding: '14px 18px' }}>You haven&apos;t finished a full attempt of this paper yet. Take it below and your result will appear here.</p>}
         <div className="card">
           <table className="tbl">
             <tbody>
@@ -213,14 +253,24 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
         </div>
         <div className="card">
           <h2>Mode</h2>
-          <div className="modes">
+          <div className="modes modes3">
             <button className="mode" aria-pressed={mode === 'exam'} onClick={() => setMode('exam')}>
-              <b>Exam</b><span>{summary.sections[0].mins} minutes per section, in order. You can&apos;t go back to a finished section, same as the real CAT.</span>
+              <b>Full exam</b><span>{summary.sections[0].mins} minutes per section, in order. You can&apos;t go back to a finished section, same as the real CAT.</span>
+            </button>
+            <button className="mode" aria-pressed={isSec} onClick={() => setMode('section')}>
+              <b>One section</b><span>Just VARC, DILR or QA, timed like the real section. Good for testing a topic you&apos;ve just studied.</span>
             </button>
             <button className="mode" aria-pressed={mode === 'practice'} onClick={() => setMode('practice')}>
               <b>Practice</b><span>No timer. Move freely between sections. Submit whenever you&apos;re done.</span>
             </button>
           </div>
+          {isSec && (
+            <div className="filters" style={{ marginTop: 14, marginBottom: 0 }} role="group" aria-label="Section">
+              {summary.sections.map((x, i) => (
+                <button key={i} className={`chip ${pick === i ? 'on' : ''}`} onClick={() => setPick(i)}>{x.name} · {x.count} Qs · {x.mins} min</button>
+              ))}
+            </div>
+          )}
         </div>
         <div className="card">
           <h2>Marking</h2>
@@ -232,11 +282,13 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
           </ul>
         </div>
         <div className="row">
-          <button className="btn primary" disabled={!P} onClick={() => startExam(fresh(mode))}>{P ? 'Start test' : 'Loading paper…'}</button>
-          {saved && !saved.finished && <button className="btn" onClick={() => startExam(saved)}>Resume saved attempt</button>}
-          {saved?.finished && <button className="btn" onClick={() => { setS(saved); setView('results'); }}>View last result</button>}
+          <button className="btn primary" disabled={!P} onClick={() => startExam(fresh(mode, pick))}>
+            {!P ? 'Loading paper…' : isSec ? `Start ${P.sections[pick].short} section` : 'Start test'}
+          </button>
+          {cur && !cur.finished && <button className="btn" onClick={() => startExam(cur)}>Resume saved attempt</button>}
+          {cur?.finished && <button className="btn" onClick={() => { setS(cur); setView('results'); }}>View last result</button>}
         </div>
-        {saved && !saved.finished && <p className="resume">You have an unfinished {saved.mode} attempt ({n} answered). Starting a new test will discard it.</p>}
+        {cur && !cur.finished && <p className="resume">You have an unfinished {isSec ? 'section' : cur.mode} attempt ({n} answered). Starting again will discard it.</p>}
         {children}
         {overlays}
       </main>
@@ -248,15 +300,21 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
   if (view === 'results' && results) {
     const mins = S.ended ? Math.round((S.ended - S.started) / 60000) : null;
     const fmt = (x: Question, r: number | string | undefined) => (r === undefined || r === '' ? '—' : x.type === 'mcq' ? `Option ${(r as number) + 1}` : r);
-    const list = QS.filter(x => rfilter === 'all' || grade(x, S) === rfilter);
+    const list = results.qs.filter(x => rfilter === 'all' || grade(x, S) === rfilter);
+    const secOnly = S.only !== undefined;
+    const goal = loadProgress().goal;
+    const goalMarks = goal ? marksFor(meta.year, goal) : null;
+    const target = goalMarks === null ? null : secOnly ? Math.round(goalMarks * (results.qs.length / QS.length)) : goalMarks;
+    const weak = [...results.topics].sort((a, b) => (a.acc ?? 2) - (b.acc ?? 2));
     return (
       <main className="page">
-        <nav className="nav"><Link href="/">← All papers</Link><Link href="/percentile/">Percentile calculator</Link></nav>
-        <h1>Your result</h1>
-        <p className="sub">{P.title} · {S.mode === 'exam' ? 'Exam mode' : 'Practice mode'} · attempted {results.att} of {QS.length}{mins !== null ? ` · ${mins} min` : ''}</p>
+        <p className="crumbs"><Link href="/">Dashboard</Link> › <Link href={`/test/${meta.id}/`}>{summary.h1.replace(/ Mock Test$/, '')}</Link> › Result</p>
+        <h1>Your result{secOnly ? `: ${P.sections[S.only!].short}` : ''}</h1>
+        <p className="sub">{P.title} · {secOnly ? `${P.sections[S.only!].name} only` : S.mode === 'exam' ? 'Exam mode' : 'Practice mode'} · attempted {results.att} of {results.qs.length}{mins !== null ? ` · ${mins} min` : ''}</p>
+        {!secOnly && <PaperTabs id={meta.id} on="result" />}
         <div className="card">
           <div className="score">
-            <div><div className="big">{results.tot}</div><div style={{ color: 'var(--muted)' }}>score out of {QS.length * 3}</div></div>
+            <div><div className="big">{results.tot}</div><div style={{ color: 'var(--muted)' }}>score out of {results.max}</div></div>
             <div><div className="big" style={{ fontSize: 32 }}>{results.att ? Math.round((100 * results.ok) / results.att) + '%' : '—'}</div><div style={{ color: 'var(--muted)' }}>accuracy</div></div>
           </div>
         </div>
@@ -268,7 +326,43 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
             </tbody>
           </table>
         </div>
-        <PercentileCard year={meta.year} score={results.tot} sections={results.rows.map(r => ({ short: r.short, score: r.sc }))} />
+        <div className="card">
+          <h2>What to work on</h2>
+          <p className="note">Your accuracy by topic in this attempt, weakest first. Each topic links to its lesson and to practice on past CAT questions.</p>
+          <table className="tbl">
+            <tbody>
+              <tr><th>Topic</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Accuracy</th><th aria-label="Next step" /></tr>
+              {weak.map(({ t, ok, bad, skip, acc }) => (
+                <tr key={t.id}>
+                  <td>{t.label}<br /><span className="note">{t.sec}</span></td>
+                  <td>{ok}</td><td>{bad}</td><td>{skip}</td>
+                  <td><b style={{ color: acc === null ? 'var(--muted)' : acc >= 0.7 ? 'var(--ok)' : acc >= 0.5 ? 'var(--warn)' : 'var(--bad)' }}>{acc === null ? '—' : `${Math.round(acc * 100)}%`}</b></td>
+                  <td><Link href={t.href}>{t.lesson} →</Link></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {weak[0] && (weak[0].acc ?? 0) < 0.7 && (
+            <p style={{ marginTop: 14 }}>
+              Next step: read the <Link href={topicById(weak[0].t.id as TopicId).href}>{weak[0].t.lesson}</Link>, then test it again with a single-section mock of another paper.
+            </p>
+          )}
+        </div>
+        {target !== null && (
+          <div className="card">
+            <h2>Against your goal</h2>
+            <p>Your goal is the <b>{goal}th percentile</b>, roughly <b>{target}</b> marks {secOnly ? `in ${P.sections[S.only!].short} (a proportional share)` : `out of ${results.max}`} on the CAT {meta.year} scale. You scored <b>{results.tot}</b>{results.tot >= target ? ', which meets it.' : `, ${target - results.tot} short.`}</p>
+            <div className="pbar"><i style={{ width: `${Math.max(0, Math.min(100, (results.tot / Math.max(1, target)) * 100))}%` }} /></div>
+          </div>
+        )}
+        {secOnly ? (
+          <div className="card">
+            <h2>Section percentile</h2>
+            <p className="note">IIMs publish section percentiles, but not the marks behind them. For a rough guide, see the <Link href={`/percentile/${meta.year}/`}>CAT {meta.year} score vs percentile</Link> page, which lists the marks needed for the 99th percentile in each section.</p>
+          </div>
+        ) : (
+          <PercentileCard year={meta.year} score={results.tot} sections={results.rows.map(r => ({ short: r.short, score: r.sc }))} />
+        )}
         <div className="card">
           <h2>Review</h2>
           <div className="filters">
@@ -316,8 +410,8 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
           })}
         </div>
         <div className="row">
-          <button className="btn primary" onClick={() => startExam(fresh(S.mode))}>Take this test again</button>
-          <Link className="btn" href="/">All papers</Link>
+          <button className="btn primary" onClick={() => startExam(fresh(secOnly ? 'section' : S.mode, S.only))}>Take this {secOnly ? 'section' : 'test'} again</button>
+          <Link className="btn" href="/">Back to dashboard</Link>
         </div>
         {overlays}
       </main>
@@ -347,7 +441,7 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
     setS(step({ ...S, status: st }, 1));
   };
   const mark = () => setS(step({ ...S, status: { ...S.status, [cq.n]: 'mk' } }, 1));
-  const last = S.mode !== 'exam' || cq.sec === P.sections.length - 1;
+  const last = S.mode !== 'exam' || S.done.filter(d => !d).length <= 1;
   const submit = () => {
     const l = S.mode === 'exam' ? list : QS;
     const ans = l.filter(x => S.resp[x.n] !== undefined).length;

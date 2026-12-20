@@ -2,9 +2,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import QaNodes from '@/components/QaNodes';
 import PracticeSets from '@/components/PracticeSets';
+import QuestionCard from '@/components/QuestionCard';
+import LessonHeader from '@/components/LessonHeader';
+import LessonFooter from '@/components/LessonFooter';
+import { qid, type TopicId } from '@/lib/topics';
 import { CHAPTERS, chapterBySlug, plainText, slugify } from '@/lib/qa';
 import { paperMeta } from '@/lib/papers';
-import { readPaper, plain } from '@/lib/server-papers';
+import { readPaper } from '@/lib/server-papers';
 import { breadcrumbs, jsonLd, pageMeta, shortTitle } from '@/lib/seo';
 import { abs, SITE_NAME } from '@/lib/site';
 
@@ -25,8 +29,7 @@ function realQuestions(refs: string[]) {
     const [id, n] = ref.split(':');
     const P = (cache[id] ??= readPaper(id));
     const q = P.questions.find(x => x.n === Number(n))!;
-    const text = plain(q.stem);
-    return { id, n: Number(n), label: `${shortTitle(paperMeta(id)!)} · Q${n}`, text: text.length > 20 ? (text.length > 160 ? text.slice(0, 157) + '…' : text) : '' };
+    return { id, q, label: `${shortTitle(paperMeta(id)!)} · Question ${n}` };
   });
 }
 
@@ -59,6 +62,8 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
       <p className="note" style={{ margin: '0 0 4px' }}>{label}</p>
       <h1>{meta.title} for CAT</h1>
       <p className="sub">{meta.description}</p>
+      <LessonHeader path={`/qa/${meta.slug}/`} title={`${meta.title} for CAT`} topic={meta.real.length ? (`qa-${meta.slug}` as TopicId) : undefined}
+        mins={45} practice={`30 practice questions${real.length ? ` + ${real.length} past CAT questions` : ''}`} />
 
       {toc.length > 0 && (
         <nav className="card" aria-label="In this chapter">
@@ -86,23 +91,17 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
       {real.length > 0 && (
         <section className="card" id="actual-cat-questions">
           <h2>Actual CAT questions on {meta.title.toLowerCase()}</h2>
-          <p className="note">From past CAT papers, with the official answers. Open one to see it in its paper, or take the full paper as a mock.</p>
-          <ul className="realq">
-            {real.map(q => (
-              <li key={`${q.id}:${q.n}`}>
-                <Link href={`/papers/${q.id}/#q${q.n}`}><b>{q.label}</b></Link>
-                {q.text && <><br /><span className="note">{q.text}</span></>}
-              </li>
-            ))}
-          </ul>
+          <p className="note">From past CAT papers. Answer each one and check it against the official key; your results count towards your accuracy on this topic.</p>
+          {real.map(({ id, q, label }) => (
+            <QuestionCard key={`${id}:${q.n}`} q={q} id={qid(id, q.n)} topic={`qa-${meta.slug}` as TopicId} alt={`${label} QA`}
+              heading={label} source={{ href: `/papers/${id}/#q${q.n}`, label: 'See it in its paper' }} />
+          ))}
         </section>
       )}
 
-      <div className="cta">
-        {prev && <Link className="btn" href={`/qa/${prev.slug}/`}>← {prev.title}</Link>}
-        {next && <Link className="btn primary" href={`/qa/${next.slug}/`}>Next: {next.title} →</Link>}
-        <Link className="btn" href="/qa/">All QA chapters</Link>
-      </div>
+      <LessonFooter section="qa" hub={{ href: '/qa/', title: 'All QA chapters' }}
+        prev={prev && { href: `/qa/${prev.slug}/`, title: prev.title }}
+        next={next ? { href: `/qa/${next.slug}/`, title: next.title } : { href: '/percentile/', title: 'Percentile calculator' }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(article)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([['Home', '/'], ['CAT QA preparation', '/qa/'], [meta.title, `/qa/${meta.slug}/`]], abs))} />
     </main>

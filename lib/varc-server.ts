@@ -52,3 +52,27 @@ export function varcPattern() {
     return { meta: p, total: qs.length, mins: P.sections[0].mins, rc: n('rc'), passages: rcPassages().filter(x => x.id === p.id).length, pj: n('pj'), sum: n('sum'), odd: n('odd') };
   });
 }
+
+export interface DilrSet { id: string; first: number; last: number; count: number; opening: string; visual: boolean }
+
+/** DILR sets per paper. Sets split across groups (same text) are merged; image-only sets stay separate. */
+export function dilrSets(): DilrSet[] {
+  const out: DilrSet[] = [];
+  for (const p of VARC_PAPERS) {
+    const P = paper(p.id);
+    const by = new Map<string, DilrSet>();
+    for (const q of P.questions) {
+      if (q.sec !== 1) continue;
+      const g = q.g === null || q.g === undefined ? `n${q.n}` : String(q.g);
+      const html = P.groups[g] || '';
+      const text = plain(html);
+      const key = text.length > 40 ? text.slice(0, 200) : `g${g}`;
+      const cur = by.get(key);
+      if (cur) { cur.last = q.n; cur.count++; continue; }
+      const first = text.split(/(?<=[.?!])\s+/)[0] || '';
+      by.set(key, { id: p.id, first: q.n, last: q.n, count: 1, visual: html.includes('<img'), opening: first.length > 170 ? first.slice(0, 167) + '…' : first });
+    }
+    out.push(...by.values());
+  }
+  return out;
+}
