@@ -44,19 +44,19 @@ export default function Home() {
         <Link className="btn primary" href="#papers">Choose a paper</Link>
       </div>
 
-      <div className="grid g-main" style={{ marginBottom: 18 }}>
+      <div className="grid g-main" style={{ marginBottom: 12 }}>
         <NextUp />
         <GoalCard />
       </div>
 
       <Dashboard middle={
-        <div className="grid g-main" style={{ marginBottom: 18 }}>
+        <div className="grid g-main" style={{ marginBottom: 12 }}>
           <Mastery />
           <Activity />
         </div>
       } />
 
-      <div className="grid g-main" style={{ marginBottom: 18 }}>
+      <div className="grid g-main" style={{ marginBottom: 12 }}>
         <section className="card">
           <div className="chead"><div><h2>Prep modules</h2><p>Learn the method, then practise on real CAT questions.</p></div></div>
           <div style={{ overflowX: 'auto' }}>
@@ -92,7 +92,7 @@ export default function Home() {
         </section>
       </div>
 
-      <div className="grid g-2" style={{ marginBottom: 18 }}>
+      <div className="grid g-2" style={{ marginBottom: 12 }}>
         <section className="card">
           <h2>Why practise with actual CAT papers?</h2>
           <p>Coaching mocks imitate the CAT; previous year papers <em>are</em> the CAT. They show the real difficulty mix, the length of reading comprehension passages, the style of DILR sets and the topics IIMs actually test in quantitative ability.</p>

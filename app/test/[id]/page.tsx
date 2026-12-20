@@ -39,7 +39,7 @@ export default async function TestPage({ params }: { params: Promise<{ id: strin
   const y = YEAR_INFO[meta.year];
   return (
     <TestApp meta={meta} summary={summary}>
-      <section className="card" style={{ marginTop: 20 }}>
+      <section className="card" style={{ marginTop: 12 }}>
         <h2>About the {t} paper</h2>
         <p>
           {t} was held on {y.date} and conducted by {y.iim}: {y.format}. This mock test uses the actual questions and the official answer key,

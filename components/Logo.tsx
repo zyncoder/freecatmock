@@ -1,5 +1,5 @@
 /** Site mark: a rounded square with a rising bar and a tick. */
-export default function Logo({ size = 34 }: { size?: number }) {
+export default function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <rect width="40" height="40" rx="12" fill="var(--accent)" />
