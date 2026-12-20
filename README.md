@@ -61,6 +61,20 @@ The build is a fully static site in `./out`, so it can go on Cloudflare Workers 
 
 `public/_headers` sets long-lived caching for `/_next/static/*` and images on both Workers and Pages.
 
+## Launch settings
+
+Ads, analytics and contact details are switched on with build variables, listed in [`.env.example`](.env.example).
+Set them in Cloudflare under the Worker's **Settings → Build → Variables and secrets**, then redeploy. Anything unset stays off:
+
+- `NEXT_PUBLIC_SITE_URL`: your domain. Without it, canonical URLs and the sitemap point at localhost.
+- `NEXT_PUBLIC_CONTACT_EMAIL`: shown on the contact, privacy and takedown pages (otherwise they link to GitHub issues).
+- `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` and/or `NEXT_PUBLIC_GA_ID`: analytics.
+- `NEXT_PUBLIC_ADSENSE_CLIENT` plus `NEXT_PUBLIC_AD_SLOT_*`: AdSense. `ads.txt` is generated from the publisher id.
+  Ad units appear on lesson pages, between sections of the answer pages, on percentile pages and on result pages, never in a test. Keep AdSense **Auto ads off** so Google does not place ads inside the exam screen.
+
+Also in the build: policy pages (`/about/`, `/contact/`, `/privacy/`, `/terms/`, `/disclaimer/`), the question of the day (`/daily/`, pool in `/daily.json`),
+a shareable result card, and an installable app (`manifest.webmanifest`, offline support in `public/sw.js`).
+
 ## Layout
 
 ```

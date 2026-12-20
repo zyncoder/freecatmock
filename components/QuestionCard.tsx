@@ -12,8 +12,9 @@ const optLabel = (i: number) => String(i + 1);
  * One past CAT question you can answer: pick an option (or type the answer), check it, and the result goes into the
  * progress record under its topic. The official answer stays in the page (in a <details>) for readers and search engines.
  */
-export default function QuestionCard({ q, id, topic, alt, heading, source, reasoning }: {
+export default function QuestionCard({ q, id, topic, alt, heading, source, reasoning, onCheck }: {
   q: Question; id: string; topic: TopicId; alt: string; heading: ReactNode; source?: { href: string; label: string }; reasoning?: ReactNode;
+  onCheck?: (g: Grade) => void;
 }) {
   const [pick, setPick] = useState<number | null>(null);
   const [typed, setTyped] = useState('');
@@ -32,6 +33,7 @@ export default function QuestionCard({ q, id, topic, alt, heading, source, reaso
     setResult(g);
     setOpen(true);
     recordAnswers([{ id, g, t: topic }], 'practice');
+    onCheck?.(g);
   };
   const reset = () => { setPick(null); setTyped(''); setResult(null); setOpen(false); };
   const ready = q.type === 'mcq' ? pick !== null : typed.trim() !== '';

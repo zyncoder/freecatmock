@@ -433,3 +433,35 @@ sup,sub{font-size:.72em;line-height:0}
 
 @media (max-width:1000px){.toc2{columns:2}}
 @media (max-width:700px){body{font-size:14.5px}.toc2{columns:1}}
+
+/* site footer */
+.sitefoot{max-width:1480px;margin:8px auto 0;padding:18px 24px 26px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:6px}
+.sitefoot a{color:var(--muted);text-decoration:none}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.sitefoot p{margin:0}
+body.exam-on .sitefoot{display:none}
+.legal .card h2{margin-top:14px}
+.legal .card h2:first-child{margin-top:0}
+
+/* ads: a labelled box with reserved height so the page does not jump */
+.adslot{margin:0 0 12px;padding:6px 0;text-align:center;min-height:120px}
+.adlabel{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+
+/* question of the day */
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack>.card{margin-bottom:0}
+.streak{display:flex;align-items:baseline;gap:8px}
+.streak b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--accent)}
+.streak span{color:var(--muted);font-weight:600}
+.dailyhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:14px;border-radius:4px;background:var(--panel-2);border:1px solid var(--line)}
+.dots i.ok{background:var(--ok);border-color:var(--ok)}
+.dots i.bad{background:var(--warn);border-color:var(--warn)}
+.dots i.now{border:2px dashed var(--accent)}
+
+/* share card */
+.sharecard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.sharecard h2{margin-bottom:2px}
+.sharecard .note{margin:0}

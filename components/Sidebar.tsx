@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
-import { IconBook, IconCalc, IconChart, IconGrid, IconHome, IconMenu, IconText } from './Icons';
+import { IconBook, IconCalc, IconChart, IconGrid, IconHome, IconMenu, IconSpark, IconText } from './Icons';
 import { BASE } from '@/lib/papers';
 
 const ITEMS = [
@@ -13,6 +13,7 @@ const ITEMS = [
   { href: '/varc/', label: 'VARC prep', icon: <IconText />, match: (p: string) => p.startsWith('/varc') },
   { href: '/dilr/', label: 'DILR prep', icon: <IconGrid />, match: (p: string) => p.startsWith('/dilr') },
   { href: '/qa/', label: 'QA prep', icon: <IconCalc />, match: (p: string) => p.startsWith('/qa') },
+  { href: '/daily/', label: 'Daily question', icon: <IconSpark />, match: (p: string) => p.startsWith('/daily') },
   { href: '/percentile/', label: 'Percentile', icon: <IconChart />, match: (p: string) => p.startsWith('/percentile') },
 ];
 

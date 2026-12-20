@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
+import SiteFooter from '@/components/SiteFooter';
+import Analytics from '@/components/Analytics';
+import RegisterSW from '@/components/RegisterSW';
 import { SITE_NAME, SITE_URL, abs } from '@/lib/site';
 import { jsonLd } from '@/lib/seo';
 
@@ -23,6 +26,8 @@ export const metadata: Metadata = {
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
   },
   category: 'education',
+  icons: { apple: '/apple-touch-icon.png' },
+  appleWebApp: { capable: true, title: 'CAT Mock', statusBarStyle: 'default' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#eef1fb' }, { media: '(prefers-color-scheme: dark)', color: '#0b1120' }] };
 
@@ -48,9 +53,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <div className="shell">
           <Sidebar />
-          <div className="content">{children}</div>
+          <div className="content">{children}<SiteFooter /></div>
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(site)} />
+        <Analytics />
+        <RegisterSW />
       </body>
     </html>
   );
