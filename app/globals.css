@@ -28,6 +28,11 @@
   --bar:#1f2a44;
 }
 *{box-sizing:border-box}
+/* On laptops and desktops the whole site renders at 80% (as if the browser were zoomed out), so more fits on screen.
+   Phones and small tablets stay at 100%. --z is the zoom factor; full-height boxes divide by it to still fill the window. */
+:root{--z:1}
+@media (min-width:961px){:root{--z:.8} html{zoom:var(--z)}}
+
 html,body{margin:0;min-height:100%}
 body{font-family:var(--font);background:var(--bg-grad) fixed,var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -36,8 +41,8 @@ a{color:var(--accent)}
 h1,h2,h3{letter-spacing:-.015em;line-height:1.25}
 
 /* ---------- app shell ---------- */
-.shell{display:flex;min-height:100vh}
-.sidebar{position:sticky;top:0;height:100vh;width:248px;flex:none;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:22px 14px;z-index:20}
+.shell{display:flex;min-height:calc(100vh / var(--z))}
+.sidebar{position:sticky;top:0;height:calc(100vh / var(--z));width:248px;flex:none;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:22px 14px;z-index:20}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--side-on);font-weight:700;font-size:17px;padding:0 8px 22px}
 .snav{display:flex;flex-direction:column;gap:4px}
 .snav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--side-ink);text-decoration:none;font-size:15px;font-weight:500}
@@ -237,7 +242,7 @@ table.qtable{display:table}
 .calc select:focus,.calc input:focus{outline:none;border-color:var(--accent)}
 
 /* ---------- exam ---------- */
-#exam{display:flex;flex-direction:column;height:100vh;background:var(--bg)}
+#exam{display:flex;flex-direction:column;height:calc(100vh / var(--z));background:var(--bg)}
 .top{display:flex;align-items:center;gap:16px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
 .top .title{font-weight:700}
 .tabs{display:flex;gap:4px;flex:1;overflow-x:auto}

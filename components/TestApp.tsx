@@ -203,7 +203,9 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
     const t = e.target as HTMLElement;
     if (t.tagName !== 'IMG') return;
     const im = t as HTMLImageElement;
-    setZoom({ src: im.src, w: Math.min(window.innerWidth - 32, Math.max(im.naturalWidth * 1.6, im.clientWidth * 1.8)) });
+    // the site may be rendered at a CSS zoom below 1 on large screens; size the overlay image in the page's own units
+    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    setZoom({ src: im.src, w: Math.min(window.innerWidth / z - 32, Math.max(im.naturalWidth * 1.6, im.clientWidth * 1.8)) });
   };
 
   // ---------- render
