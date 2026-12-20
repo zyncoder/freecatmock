@@ -30,7 +30,7 @@ export default function PercentilePage() {
       <section className="card">
         <h2>CAT score vs percentile by year</h2>
         {Object.values(MODELS).map(m => (
-          <div key={m.year} style={{ marginBottom: 18 }}>
+          <div key={m.year} style={{ marginBottom: 12 }}>
             <h3 style={{ margin: '0 0 6px', fontSize: 16 }}><Link href={`/percentile/${m.year}/`}>CAT {m.year} score vs percentile</Link></h3>
             <PercentileTable year={m.year} />
           </div>

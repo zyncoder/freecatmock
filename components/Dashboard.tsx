@@ -52,14 +52,14 @@ export default function Dashboard({ middle }: { middle?: React.ReactNode }) {
 
   return (
     <>
-      <div className="grid g-stats" style={{ marginBottom: 18 }}>
+      <div className="grid g-stats" style={{ marginBottom: 12 }}>
         <Stat icon={<IconTimer />} bg="var(--lav)" v={`${done.length}`} l={`of ${PAPERS.length} mocks finished`} />
         <Stat icon={<IconList />} bg="var(--sky)" v={allAnswered.toLocaleString('en-IN')} l="questions answered (mocks + practice)" />
         <Stat icon={<IconChart />} bg="var(--mint)" v={best ? `${best.a!.score}` : '—'} l={best ? `best score · ${short(best.p)}` : 'best score'} />
         <Stat icon={<IconBook />} bg="var(--peach)" v={best ? estimatePercentile(best.p.year, best.a!.score!).label : '—'} l="best percentile (est.)" />
       </div>
 
-      <div className="grid g-main" style={{ marginBottom: 18 }}>
+      <div className="grid g-main" style={{ marginBottom: 12 }}>
         <section className="card fillcol">
           <div className="chead">
             <div><h2>Performance</h2><p>Your latest score on each paper, as a share of the maximum.</p></div>
@@ -96,12 +96,12 @@ export default function Dashboard({ middle }: { middle?: React.ReactNode }) {
             <div><span><i style={{ background: 'var(--g2)' }} />In progress</span><b>{prog.length}</b></div>
             <div><span><i style={{ background: 'var(--bar)' }} />Not started</span><b>{rows.length - done.length - prog.length}</b></div>
           </div>
-          <div style={{ marginTop: 18 }}>
+          <div style={{ marginTop: 12 }}>
             <div className="mtext"><span>Answered in full mocks</span><span>{answered} / {totalQ}</span></div>
             <div className="meter green" style={{ marginTop: 6, background: 'var(--bar)' }}><i style={{ width: `${(answered / totalQ) * 100}%` }} /></div>
           </div>
           {next && (
-            <Link className="btn dark" style={{ marginTop: 18, width: '100%', justifyContent: 'center' }} href={`/test/${next.p.id}/`}>
+            <Link className="btn dark" style={{ marginTop: 12, width: '100%', justifyContent: 'center' }} href={`/test/${next.p.id}/`}>
               {state(next) === 'prog' ? `Resume ${next.p.title}` : `Start ${next.p.title}`}
             </Link>
           )}
@@ -110,7 +110,7 @@ export default function Dashboard({ middle }: { middle?: React.ReactNode }) {
 
       {middle}
 
-      <section className="card" id="papers" style={{ marginBottom: 18 }}>
+      <section className="card" id="papers" style={{ marginBottom: 12 }}>
         <div className="chead"><div><h2>Choose a paper</h2><p>Actual CAT papers with official answer keys. Your progress is saved in this browser.</p></div></div>
         <div className="tiles">
           {rows.map(r => {
