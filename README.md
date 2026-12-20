@@ -42,7 +42,7 @@ The site is a fully static export (`output: 'export'`). To serve it from a sub-p
 
 ## Deploy
 
-The build is a fully static site in `./out`, so it can go on Cloudflare Workers, Cloudflare Pages or GitHub Pages.
+The build is a fully static site in `./out`, so it can go on Cloudflare Workers or Cloudflare Pages (or any static host).
 
 ### Cloudflare Workers (recommended)
 
@@ -60,10 +60,6 @@ The build is a fully static site in `./out`, so it can go on Cloudflare Workers,
 - **From your laptop:** `npm run deploy:pages`.
 
 `public/_headers` sets long-lived caching for `/_next/static/*` and images on both Workers and Pages.
-
-### GitHub Pages
-
-`.github/workflows/pages.yml` builds and deploys on every push to `main`. Enable it once under **Settings → Pages → Build and deployment → Source: GitHub Actions**, or delete the workflow if you only use Cloudflare.
 
 ## Layout
 
