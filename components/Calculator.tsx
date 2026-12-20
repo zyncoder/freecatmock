@@ -3,8 +3,8 @@ import { useState } from 'react';
 import PercentileCard from './PercentileCard';
 import { MODELS } from '@/lib/percentile';
 
-export default function Calculator() {
-  const [year, setYear] = useState(2020);
+export default function Calculator({ initialYear = 2020, fixedYear = false }: { initialYear?: number; fixedYear?: boolean }) {
+  const [year, setYear] = useState(initialYear);
   const [score, setScore] = useState('');
   const m = MODELS[year];
   const n = score === '' ? null : Math.max(-m.max, Math.min(m.max, Number(score)));
@@ -13,11 +13,11 @@ export default function Calculator() {
       <div className="card">
         <h2>Score to percentile</h2>
         <div className="calc">
-          <label>Exam year
+          {!fixedYear && <label>Exam year
             <select value={year} onChange={e => setYear(+e.target.value)}>
               {Object.values(MODELS).map(x => <option key={x.year} value={x.year}>CAT {x.year} (out of {x.max})</option>)}
             </select>
-          </label>
+          </label>}
           <label>Your raw score
             <input inputMode="numeric" value={score} placeholder={`e.g. ${Math.round(m.max / 3)}`} onChange={e => setScore(e.target.value.replace(/[^0-9-]/g, ''))} />
           </label>

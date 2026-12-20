@@ -18,7 +18,9 @@ const Html = ({ html, className, onClick }: { html: string; className?: string; 
 );
 const hasResp = (S: Attempt, n: number) => S.resp[n] !== undefined && S.resp[n] !== '';
 
-export default function TestApp({ meta }: { meta: PaperMeta }) {
+export type PaperSummary = { h1: string; source?: string; sections: { name: string; mins: number; count: number }[] };
+
+export default function TestApp({ meta, summary, children }: { meta: PaperMeta; summary: PaperSummary; children?: React.ReactNode }) {
   const [P, setP] = useState<Paper | null>(null);
   const [err, setErr] = useState(false);
   const [S, setS] = useState<Attempt | null>(null);
@@ -165,8 +167,6 @@ export default function TestApp({ meta }: { meta: PaperMeta }) {
 
   // ---------- render
   if (err) return <main className="page"><p>Could not load this paper. <Link href="/">All papers</Link></p></main>;
-  if (!P) return <main className="page"><p className="loading">Loading paper…</p></main>;
-
   const overlays = (
     <>
       {zoom && (
@@ -196,13 +196,13 @@ export default function TestApp({ meta }: { meta: PaperMeta }) {
     return (
       <main className="page">
         <nav className="nav"><Link href="/">← All papers</Link></nav>
-        <h1>{P.title}</h1>
-        <p className="sub">{P.source}</p>
+        <h1>{summary.h1}</h1>
+        <p className="sub">{summary.source}</p>
         <div className="card">
           <table className="tbl">
             <tbody>
               <tr><th>Section</th><th>Questions</th><th>Time (exam mode)</th></tr>
-              {P.sections.map((x, i) => <tr key={i}><td>{x.name}</td><td>{secQs(i).length}</td><td>{x.mins} min</td></tr>)}
+              {summary.sections.map((x, i) => <tr key={i}><td>{x.name}</td><td>{x.count}</td><td>{x.mins} min</td></tr>)}
             </tbody>
           </table>
         </div>
@@ -210,7 +210,7 @@ export default function TestApp({ meta }: { meta: PaperMeta }) {
           <h2>Mode</h2>
           <div className="modes">
             <button className="mode" aria-pressed={mode === 'exam'} onClick={() => setMode('exam')}>
-              <b>Exam</b><span>{P.sections[0].mins} minutes per section, in order. You can&apos;t go back to a finished section, same as the real CAT.</span>
+              <b>Exam</b><span>{summary.sections[0].mins} minutes per section, in order. You can&apos;t go back to a finished section, same as the real CAT.</span>
             </button>
             <button className="mode" aria-pressed={mode === 'practice'} onClick={() => setMode('practice')}>
               <b>Practice</b><span>No timer. Move freely between sections. Submit whenever you&apos;re done.</span>
@@ -227,15 +227,18 @@ export default function TestApp({ meta }: { meta: PaperMeta }) {
           </ul>
         </div>
         <div className="row">
-          <button className="btn primary" onClick={() => startExam(fresh(mode))}>Start test</button>
+          <button className="btn primary" disabled={!P} onClick={() => startExam(fresh(mode))}>{P ? 'Start test' : 'Loading paper…'}</button>
           {saved && !saved.finished && <button className="btn" onClick={() => startExam(saved)}>Resume saved attempt</button>}
           {saved?.finished && <button className="btn" onClick={() => { setS(saved); setView('results'); }}>View last result</button>}
         </div>
         {saved && !saved.finished && <p className="resume">You have an unfinished {saved.mode} attempt ({n} answered). Starting a new test will discard it.</p>}
+        {children}
         {overlays}
       </main>
     );
   }
+
+  if (!P) return <main className="page"><p className="loading">Loading paper…</p></main>;
 
   if (view === 'results' && results) {
     const mins = S.ended ? Math.round((S.ended - S.started) / 60000) : null;
