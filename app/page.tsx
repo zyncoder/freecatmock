@@ -45,6 +45,11 @@ export default function Home() {
       </section>
 
       <section className="card">
+        <h2>CAT VARC preparation</h2>
+        <p>The <Link href="/varc/">CAT VARC guide</Link> shows the section pattern year by year and how to approach each question type, with every past question and its answer: <Link href="/varc/reading-comprehension/">reading comprehension</Link>, <Link href="/varc/para-jumbles/">para jumbles</Link>, <Link href="/varc/para-summary/">para summary</Link> and <Link href="/varc/odd-sentence-out/">odd sentence out</Link>.</p>
+      </section>
+
+      <section className="card">
         <h2>CAT quant preparation from zero</h2>
         <p>New to QA? Start with the <Link href="/qa/">CAT QA preparation course</Link>: every quant topic ranked by how often CAT asks it, then lessons with shortcuts, traps and graded practice, starting with the <Link href="/qa/foundation-toolkit/">foundation toolkit</Link>, <Link href="/qa/percentages/">percentages</Link> and <Link href="/qa/profit-loss-discount/">profit, loss &amp; discount</Link>.</p>
       </section>
