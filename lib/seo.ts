@@ -20,8 +20,8 @@ export function pageMeta({ title, description, path, keywords, canonical, noinde
 /** "CAT 2019 Slot 1" without the source suffix. */
 export const shortTitle = (m: PaperMeta) => m.title.replace(/\s*\(.*\)$/, '').replace(' · ', ' ');
 
-/** The CATKing copy duplicates the official 2019 Slot 1 paper; point search engines at the official one. */
-export const canonicalPaperId = (m: PaperMeta) => (m.id === 'catking-2019-s1' ? '2019-s1' : m.id);
+/** Every paper is its own canonical page. */
+export const canonicalPaperId = (m: PaperMeta) => m.id;
 
 export const jsonLd = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') });
 

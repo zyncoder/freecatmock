@@ -6,10 +6,12 @@ import { BASE, type PaperMeta } from '@/lib/papers';
 import { loadAttempt, saveAttempt } from '@/lib/storage';
 import { grade, points, type Grade } from '@/lib/scoring';
 import PercentileCard from './PercentileCard';
+import ShareResult from './ShareResult';
+import AdSlot from './AdSlot';
 import PaperTabs from './PaperTabs';
 import { qid, topicById, topicOf, TOPIC_LIST, type TopicId } from '@/lib/topics';
 import { loadProgress, recordAnswers, visit as visitPage } from '@/lib/progress';
-import { marksFor } from '@/lib/percentile';
+import { estimatePercentile, marksFor } from '@/lib/percentile';
 
 const SEC_KEYS = ['varc', 'dilr', 'qa'];
 const storeKey = (id: string, a: { only?: number }) => (a.only !== undefined ? `${id}:s${a.only}` : id);
@@ -350,6 +352,12 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
             </p>
           )}
         </div>
+        <ShareResult
+          paper={P.title.replace(' · ', ' ')} label={secOnly ? `${P.sections[S.only!].short} only` : undefined}
+          score={results.tot} max={results.max} accuracy={results.att ? results.ok / results.att : null}
+          pct={secOnly ? undefined : estimatePercentile(meta.year, results.tot).label}
+          rows={results.rows.map(r => ({ short: r.short, sc: r.sc }))} testPath={`/test/${meta.id}/`}
+        />
         {target !== null && (
           <div className="card">
             <h2>Against your goal</h2>
@@ -365,6 +373,7 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
         ) : (
           <PercentileCard year={meta.year} score={results.tot} sections={results.rows.map(r => ({ short: r.short, score: r.sc }))} />
         )}
+        <AdSlot place="result" />
         <div className="card">
           <h2>Review</h2>
           <div className="filters">

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Calculator from '@/components/Calculator';
+import AdSlot from '@/components/AdSlot';
 import Faq from '@/components/Faq';
 import PercentileTable from '@/components/PercentileTable';
 import Sources from '@/components/Sources';
@@ -50,6 +51,7 @@ export default async function YearPercentile({ params }: { params: Promise<{ yea
         <PercentileTable year={y} />
         <Sources />
       </section>
+      <AdSlot />
       <section className="card">
         <h2>Practise with the actual CAT {y} papers</h2>
         <ul>

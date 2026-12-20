@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { PAPERS, type PaperMeta } from '@/lib/papers';
 import { loadAttempt } from '@/lib/storage';
 import { GOALS, MODELS, marksFor } from '@/lib/percentile';
-import { setGoal, today, topicStats, type Progress } from '@/lib/progress';
+import { dailyStreak, setGoal, today, topicStats, type Progress } from '@/lib/progress';
 import { sectionOf, TOPIC_LIST, type Topic } from '@/lib/topics';
 import type { Attempt } from '@/lib/types';
 import { useProgress } from './useProgress';
@@ -13,7 +13,7 @@ type Step = 'goal' | 'baseline' | 'learn' | 'practise' | 'retest';
 const STEPS: [Step, string][] = [['goal', 'Set a goal'], ['baseline', 'Baseline mock'], ['learn', 'Learn'], ['practise', 'Practise'], ['retest', 'Test again']];
 type Next = { step: Step; title: string; why: string; cta: { href: string; label: string }; alt?: { href: string; label: string } };
 
-const official = PAPERS.filter(p => !p.note);
+const official = PAPERS;
 
 function useAttempts() {
   const [a, setA] = useState<{ p: PaperMeta; a: Attempt | null }[]>([]);
@@ -182,6 +182,21 @@ export function Activity() {
       <div className="mtext"><span>Questions answered, last 4 weeks</span><span>{week} this week{streak > 1 ? ` · ${streak}-day streak` : ''}</span></div>
       <div className="heat" role="img" aria-label={`Activity over the last 28 days: ${counts.reduce((a, b) => a + b, 0)} questions`}>
         {counts.map((c, i) => <i key={days[i]} className={lvl(c)} title={`${days[i]}: ${c}`} />)}
+      </div>
+    </section>
+  );
+}
+
+/** Question of the day: today's status and the streak. */
+export function DailyCard() {
+  const p = useProgress();
+  const { streak, doneToday } = dailyStreak(p);
+  return (
+    <section className="card dailycard">
+      <div className="chead"><div><h2>Question of the day</h2><p>One actual CAT question a day. Takes 2 minutes.</p></div></div>
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <div className="streak"><b>{streak}</b><span>day streak</span></div>
+        <Link className={`btn ${doneToday ? '' : 'primary'}`} href="/daily/">{doneToday ? 'Done today · see it' : "Answer today's question"}</Link>
       </div>
     </section>
   );

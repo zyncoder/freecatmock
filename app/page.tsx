@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Dashboard, { Greeting } from '@/components/Dashboard';
-import { Activity, GoalCard, Mastery, NextUp } from '@/components/PathPanel';
+import { Activity, DailyCard, GoalCard, Mastery, NextUp } from '@/components/PathPanel';
 import { IconArrow } from '@/components/Icons';
 import { TOPICS } from '@/lib/varc';
 import { CHAPTERS } from '@/lib/qa';
@@ -46,7 +46,7 @@ export default function Home() {
 
       <div className="grid g-main" style={{ marginBottom: 12 }}>
         <NextUp />
-        <GoalCard />
+        <div className="stack"><DailyCard /><GoalCard /></div>
       </div>
 
       <Dashboard middle={

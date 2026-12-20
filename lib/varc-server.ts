@@ -4,7 +4,7 @@ import { readPaper, plain } from './server-papers';
 import { varcKind, type VarcKind } from './varc';
 import type { Paper, Question } from './types';
 
-/** Official papers only (the CATKing copy duplicates 2019 Slot 1). */
+/** Papers used for lessons (all official). */
 export const VARC_PAPERS = PAPERS.filter(p => !p.note);
 
 const cache: Record<string, Paper> = {};

@@ -13,6 +13,7 @@ export type Progress = {
   lessons: Record<string, { done?: boolean; seen: number }>;
   last?: { path: string; title: string; at: number };
   days: Record<string, number>; // "YYYY-MM-DD" -> questions answered
+  daily?: Record<string, Grade>; // "YYYY-MM-DD" -> result on that day's question of the day
 };
 
 const KEY = 'catmock-progress-v1';
@@ -79,4 +80,25 @@ export function topicStats(p: Progress): Record<string, TopicStat> {
     s.acc = s.ok / s.n;
   }
   return out;
+}
+
+/** Record the result of today's question of the day (first try counts). */
+export const recordDaily = (day: string, g: Grade) => update(p => { p.daily = p.daily || {}; if (!p.daily[day]) p.daily[day] = g; });
+
+/** Consecutive days with the daily question done, ending today (or yesterday, if today is not done yet). */
+export function dailyStreak(p: Progress | null): { streak: number; doneToday: boolean; best: number } {
+  const d = p?.daily || {};
+  const day = new Date();
+  const doneToday = !!d[today(day)];
+  if (!doneToday) day.setDate(day.getDate() - 1);
+  let streak = 0;
+  while (d[today(day)]) { streak++; day.setDate(day.getDate() - 1); }
+  const keys = Object.keys(d).sort();
+  let best = 0, run = 0, prev = '';
+  for (const k of keys) {
+    const t = new Date(k + 'T00:00:00'); t.setDate(t.getDate() - 1);
+    run = prev && today(t) === prev ? run + 1 : 1;
+    best = Math.max(best, run); prev = k;
+  }
+  return { streak, doneToday, best };
 }

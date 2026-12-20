@@ -7,6 +7,8 @@ import { seoHtml } from '@/lib/html';
 import { abs } from '@/lib/site';
 import QuestionCard from '@/components/QuestionCard';
 import PaperTabs from '@/components/PaperTabs';
+import AdSlot from '@/components/AdSlot';
+import { Fragment } from 'react';
 import { qid, topicOf } from '@/lib/topics';
 
 export const dynamicParams = false;
@@ -67,7 +69,9 @@ export default async function PaperAnswers({ params }: { params: Promise<{ id: s
       <p className="note">Answer any question and press &ldquo;Check answer&rdquo;, or open &ldquo;Show answer&rdquo;. Your results count towards your topic accuracy on the dashboard. Marking: +3 correct, −1 wrong multiple-choice, no negative marking for type-in (TITA) answers.</p>
 
       {P.sections.map((s, si) => (
-        <section key={si} id={s.short.toLowerCase()} className="card">
+        <Fragment key={si}>
+        {si > 0 && <AdSlot place="paper" />}
+        <section id={s.short.toLowerCase()} className="card">
           <h2>{t} {s.name} ({s.short})</h2>
           {P.questions.filter(q => q.sec === si).map(q => {
             const g = q.g !== null && q.g !== undefined ? String(q.g) : null;
@@ -89,6 +93,7 @@ export default async function PaperAnswers({ params }: { params: Promise<{ id: s
             );
           })}
         </section>
+        </Fragment>
       ))}
 
       <div className="cta">
