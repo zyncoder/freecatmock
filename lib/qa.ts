@@ -2,6 +2,8 @@ import 'server-only';
 import fs from 'node:fs';
 import path from 'node:path';
 import { QA_REFS } from './qa-refs';
+import { QA_SYLLABUS } from './syllabus';
+import { readLesson } from './lessons';
 
 export type QNode =
   | { t: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'li' | 'oli' | 'label'; html: string }
@@ -17,8 +19,10 @@ type Book = { front: QNode[]; blueprint: QNode[]; chapters: Chapter[] };
 
 export const book: Book = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'content', 'qa-book.json'), 'utf8'));
 
+export type ChapterMeta = { slug: string; num: number; title: string; seoTitle: string; description: string; keywords: string[]; real: string[]; mins?: number };
+
 /** SEO metadata for each chapter, keyed by URL slug. */
-export const CHAPTERS: { slug: string; num: number; title: string; seoTitle: string; description: string; keywords: string[]; real: string[] }[] = [
+const BOOK_META: ChapterMeta[] = [
   {
     slug: 'foundation-toolkit', num: 0, title: 'The Foundation Toolkit',
     seoTitle: 'CAT Quant Basics: Squares, Fractions, Algebra Identities, LCM & HCF',
@@ -42,9 +46,22 @@ export const CHAPTERS: { slug: string; num: number; title: string; seoTitle: str
   },
 ];
 
-export const chapterBySlug = (slug: string) => {
+/** Every chapter with content, in study order: the first three come from the course book, the rest from content/qa/*.md. */
+export const CHAPTERS: ChapterMeta[] = QA_SYLLABUS.flatMap(c => {
+  const bm = BOOK_META.find(m => m.slug === c.slug);
+  if (bm) return [bm];
+  const l = readLesson('qa', c.slug);
+  return l ? [{ slug: c.slug, num: c.num, title: c.title, seoTitle: l.seoTitle, description: l.description, keywords: l.keywords, real: QA_REFS[c.slug] || [], mins: l.mins }] : [];
+});
+
+export const chapterBySlug = (slug: string): { meta: ChapterMeta; ch: Chapter } | null => {
   const meta = CHAPTERS.find(c => c.slug === slug);
-  return meta ? { meta, ch: book.chapters.find(c => c.num === meta.num)! } : null;
+  if (!meta) return null;
+  const fromBook = book.chapters.find(c => c.num === meta.num && BOOK_META.some(m => m.slug === slug));
+  if (fromBook) return { meta, ch: fromBook };
+  const l = readLesson('qa', slug)!;
+  const mod = QA_SYLLABUS.find(c => c.slug === slug)!.module;
+  return { meta, ch: { module: mod, num: meta.num, title: meta.title, nodes: l.nodes, sets: l.sets, practice_intro: [], after: [] } };
 };
 
 export const slugify = (s: string) => s.replace(/<[^>]+>/g, '').toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

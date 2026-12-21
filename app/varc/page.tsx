@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { readLesson } from '@/lib/lessons';
 import Faq from '@/components/Faq';
 import { TOPICS } from '@/lib/varc';
 import { rcPassages, varcPattern, varcQuestions } from '@/lib/varc-server';
@@ -44,6 +45,15 @@ export default function VarcHub() {
             <Link key={t.slug} className="pcard" href={`/varc/${t.slug}/`}>
               <b>{t.title}</b>
               <span>{t.kind === 'rc' ? `Reading method, question types, ${counts.rc} past passages` : `Method, worked example, ${counts[t.kind]} past questions with answers`}</span>
+            </Link>
+          ))}
+        </div>
+        <h3>Guides</h3>
+        <div className="chap-grid">
+          {['rc-passage-types', 'vocabulary-for-cat', 'varc-study-plan'].map(g => readLesson('varc', g)).filter(Boolean).map(l => (
+            <Link key={l!.slug} className="pcard" href={`/varc/${l!.slug}/`}>
+              <b>{l!.title}</b>
+              <span>{l!.description.split(':')[0]}.</span>
             </Link>
           ))}
         </div>

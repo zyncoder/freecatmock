@@ -465,3 +465,4 @@ body.exam-on .sitefoot{display:none}
 .sharecard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .sharecard h2{margin-bottom:2px}
 .sharecard .note{margin:0}
+.dset{margin-top:20px;padding-top:8px;border-top:1px solid var(--line)}

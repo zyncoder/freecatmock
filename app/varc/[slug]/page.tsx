@@ -10,15 +10,46 @@ import { paper, rcPassages, varcQuestions, VARC_PAPERS } from '@/lib/varc-server
 import { paperMeta } from '@/lib/papers';
 import { breadcrumbs, jsonLd, pageMeta, shortTitle } from '@/lib/seo';
 import { abs, SITE_NAME } from '@/lib/site';
+import QaNodes from '@/components/QaNodes';
+import PracticeSets from '@/components/PracticeSets';
+import { lessonSlugs, readLesson } from '@/lib/lessons';
+
+/** Guides written as lesson files (content/varc), shown at /varc/<slug>/ next to the question-type pages. */
+const VARC_GUIDES = ['rc-passage-types', 'vocabulary-for-cat', 'varc-study-plan'];
+
+function Guide({ slug }: { slug: string }) {
+  const l = readLesson('varc', slug)!;
+  const i = VARC_GUIDES.indexOf(slug);
+  const prev = VARC_GUIDES[i - 1], next = VARC_GUIDES[i + 1];
+  const n = l.sets.reduce((k, s) => k + s.qs.length, 0);
+  return (
+    <main className="page">
+      <p className="crumbs"><Link href="/">Home</Link> › <Link href="/varc/">CAT VARC preparation</Link> › {l.title}</p>
+      <h1>{l.title}</h1>
+      <p className="sub">{l.description}</p>
+      <LessonHeader path={`/varc/${slug}/`} title={l.title} topic={slug === 'rc-passage-types' ? 'rc' : undefined} mins={l.mins} practice={n ? `${n} practice questions` : undefined} />
+      <article className="card qa-body"><QaNodes nodes={l.nodes} /></article>
+      {n > 0 && <section className="card qa-body" id="practice"><h2>Practice</h2><PracticeSets sets={l.sets} /></section>}
+      <LessonFooter section="varc" hub={{ href: '/varc/', title: 'All VARC lessons' }}
+        prev={prev ? { href: `/varc/${prev}/`, title: readLesson('varc', prev)!.title } : { href: '/varc/odd-sentence-out/', title: 'Odd sentence out' }}
+        next={next ? { href: `/varc/${next}/`, title: readLesson('varc', next)!.title } : { href: '/dilr/', title: 'DILR preparation' }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([['Home', '/'], ['CAT VARC preparation', '/varc/'], [l.title, `/varc/${slug}/`]], abs))} />
+    </main>
+  );
+}
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return TOPICS.map(t => ({ slug: t.slug }));
+  return [...TOPICS.map(t => ({ slug: t.slug })), ...VARC_GUIDES.filter(s => lessonSlugs('varc').includes(s)).map(slug => ({ slug }))];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const t = topicBySlug((await params).slug);
-  if (!t) return {};
+  const slug = (await params).slug;
+  const t = topicBySlug(slug);
+  if (!t) {
+    const l = readLesson('varc', slug);
+    return l ? pageMeta({ title: l.seoTitle, description: l.description, path: `/varc/${slug}/`, keywords: l.keywords }) : {};
+  }
   return pageMeta({ title: t.seoTitle, description: t.description, path: `/varc/${t.slug}/`, keywords: t.keywords });
 }
 
@@ -38,8 +69,12 @@ function rcStats() {
 }
 
 export default async function VarcTopicPage({ params }: { params: Promise<{ slug: string }> }) {
-  const t = topicBySlug((await params).slug);
-  if (!t) notFound();
+  const slug = (await params).slug;
+  const t = topicBySlug(slug);
+  if (!t) {
+    if (VARC_GUIDES.includes(slug) && readLesson('varc', slug)) return <Guide slug={slug} />;
+    notFound();
+  }
   const idx = TOPICS.indexOf(t);
   const prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
   const toc = LESSON_TOC[t.kind];
@@ -137,7 +172,7 @@ export default async function VarcTopicPage({ params }: { params: Promise<{ slug
 
       <LessonFooter section="varc" hub={{ href: '/varc/', title: 'VARC overview' }}
         prev={prev && { href: `/varc/${prev.slug}/`, title: prev.title }}
-        next={next ? { href: `/varc/${next.slug}/`, title: next.title } : { href: '/dilr/', title: 'DILR guide' }} />
+        next={next ? { href: `/varc/${next.slug}/`, title: next.title } : { href: `/varc/${VARC_GUIDES[0]}/`, title: readLesson('varc', VARC_GUIDES[0])!.title }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(resource)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([['Home', '/'], ['CAT VARC preparation', '/varc/'], [t.title, `/varc/${t.slug}/`]], abs))} />
     </main>
