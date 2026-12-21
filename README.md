@@ -75,6 +75,12 @@ Set them in Cloudflare under the Worker's **Settings → Build → Variables and
 Also in the build: policy pages (`/about/`, `/contact/`, `/privacy/`, `/terms/`, `/disclaimer/`), the question of the day (`/daily/`, pool in `/daily.json`),
 a shareable result card, and an installable app (`manifest.webmanifest`, offline support in `public/sw.js`).
 
+## Writing lessons
+
+QA chapters 3–19, the DILR set-type pages and the VARC guides are plain text files in `content/qa`, `content/dilr` and `content/varc`.
+The format is described at the top of `lib/lessons.ts` (headings, lists, tables, `::: formula` boxes, `@@` practice sets with `Q:`/`A:` lines).
+The course order is in `lib/syllabus.ts`; past CAT questions are tagged to chapters in `lib/qa-refs.ts` and to DILR set types in `lib/dilr-types.ts`.
+
 ## Layout
 
 ```

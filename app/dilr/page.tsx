@@ -3,6 +3,7 @@ import Faq from '@/components/Faq';
 import LessonHeader from '@/components/LessonHeader';
 import LessonFooter from '@/components/LessonFooter';
 import { dilrSets, VARC_PAPERS, paper } from '@/lib/varc-server';
+import { DILR_TYPES } from '@/lib/dilr-types';
 import { MODELS } from '@/lib/percentile';
 import { breadcrumbs, jsonLd, pageMeta, shortTitle } from '@/lib/seo';
 import { abs, SITE_NAME } from '@/lib/site';
@@ -37,6 +38,19 @@ export default function DilrHub() {
       <h1>CAT DILR Preparation: Set Types, Strategy and Past Sets</h1>
       <p className="sub">Data Interpretation and Logical Reasoning is the CAT section where choosing well matters most. This guide covers the kinds of set IIMs use, how to choose which to attempt, a method for solving them, and every past DILR set to practise on.</p>
       <LessonHeader path="/dilr/" title="CAT DILR preparation" topic="dilr" mins={20} practice={`${sets.length} past sets, ${qCount} questions`} />
+
+      <section className="card">
+        <h2>Lessons by set type</h2>
+        <p className="note">A method for each kind of set, with every past CAT set of that kind to solve on the page.</p>
+        <div className="chap-grid">
+          {DILR_TYPES.map(t => (
+            <Link key={t.slug} className="pcard" href={`/dilr/${t.slug}/`}>
+              <b>{t.title}</b>
+              <span>{t.blurb} {t.sets.length} past set{t.sets.length === 1 ? '' : 's'}.</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <article className="card qa-body">
         <h2 id="what-dilr-looks-like">What CAT DILR looks like</h2>
@@ -112,7 +126,7 @@ export default function DilrHub() {
 
       <Faq items={FAQ} />
       <LessonFooter section="dilr" hub={{ href: '/', title: 'Dashboard' }}
-        prev={{ href: '/varc/odd-sentence-out/', title: 'Odd sentence out' }} next={{ href: '/qa/', title: 'QA preparation' }} />
+        prev={{ href: '/varc/', title: 'VARC preparation' }} next={{ href: `/dilr/${DILR_TYPES[0].slug}/`, title: DILR_TYPES[0].title }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(resource)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([['Home', '/'], ['CAT DILR preparation', '/dilr/']], abs))} />
     </main>

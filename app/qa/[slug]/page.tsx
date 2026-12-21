@@ -42,6 +42,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
   const toc = ch.nodes.filter(n => n.t === 'h2') as { t: 'h2'; html: string }[];
   const real = realQuestions(meta.real);
   const label = meta.num === 0 ? 'Module 0' : `Module ${ch.module} · Chapter ${meta.num}`;
+  const nPractice = ch.sets.reduce((n, s) => n + s.qs.length, 0);
   const article = {
     '@context': 'https://schema.org',
     '@type': 'LearningResource',
@@ -63,14 +64,14 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
       <h1>{meta.title} for CAT</h1>
       <p className="sub">{meta.description}</p>
       <LessonHeader path={`/qa/${meta.slug}/`} title={`${meta.title} for CAT`} topic={meta.real.length ? (`qa-${meta.slug}` as TopicId) : undefined}
-        mins={45} practice={`30 practice questions${real.length ? ` + ${real.length} past CAT questions` : ''}`} />
+        mins={meta.mins ?? 45} practice={`${nPractice} practice questions${real.length ? ` + ${real.length} past CAT questions` : ''}`} />
 
       {toc.length > 0 && (
         <nav className="card" aria-label="In this chapter">
           <h2 style={{ fontSize: 16 }}>In this chapter</h2>
           <ol className="toc2" style={{ listStyle: 'none', paddingLeft: 0 }}>
             {toc.map(t => <li key={t.html}><a href={`#${slugify(t.html)}`} dangerouslySetInnerHTML={{ __html: t.html }} /></li>)}
-            <li><a href="#practice">Practice set (30 questions)</a></li>
+            <li><a href="#practice">Practice set ({nPractice} questions)</a></li>
             {real.length > 0 && <li><a href="#actual-cat-questions">Actual CAT questions</a></li>}
           </ol>
         </nav>
@@ -82,7 +83,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
 
       <section className="card qa-body" id="practice">
         <h2>Practice set</h2>
-        <p>Do each set on paper before opening a solution. Warm-up untimed, Medium tracked, Exam-level at 2.5 minutes per question.</p>
+        <p>Do each set on paper before opening a solution. Warm-up untimed, Medium tracked, Exam-level at about 2.5 minutes per question.</p>
         <QaNodes nodes={ch.practice_intro} />
         <PracticeSets sets={ch.sets} />
         <QaNodes nodes={ch.after} />

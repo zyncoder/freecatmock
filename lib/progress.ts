@@ -2,7 +2,7 @@
  * One record of the learner's progress, kept in this browser: answers from mocks and practice (tagged by topic),
  * lessons read, the last page they were on, daily activity and their goal. Every page reads and writes it.
  */
-import type { TopicId } from './topics';
+import { retag, type TopicId } from './topics';
 
 export type Grade = 'ok' | 'bad' | 'skip';
 export type Answer = { g: Grade; t: TopicId; at: number; src: 'mock' | 'practice' };
@@ -72,9 +72,9 @@ export type TopicStat = { ok: number; bad: number; n: number; acc: number | null
 
 export function topicStats(p: Progress): Record<string, TopicStat> {
   const out: Record<string, TopicStat> = {};
-  for (const a of Object.values(p.answers)) {
+  for (const [id, a] of Object.entries(p.answers)) {
     if (a.g === 'skip') continue;
-    const s = (out[a.t] ??= { ok: 0, bad: 0, n: 0, acc: null });
+    const s = (out[retag(id, a.t)] ??= { ok: 0, bad: 0, n: 0, acc: null });
     if (a.g === 'ok') s.ok++; else s.bad++;
     s.n++;
     s.acc = s.ok / s.n;

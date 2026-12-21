@@ -2,6 +2,7 @@ import Link from 'next/link';
 import QaNodes from '@/components/QaNodes';
 import Faq from '@/components/Faq';
 import { book, CHAPTERS } from '@/lib/qa';
+import { QA_MODULES, QA_SYLLABUS } from '@/lib/syllabus';
 import { PAPERS } from '@/lib/papers';
 import { breadcrumbs, jsonLd, pageMeta, shortTitle } from '@/lib/seo';
 import { abs } from '@/lib/site';
@@ -30,15 +31,23 @@ export default function QaHub() {
 
       <section className="card">
         <h2>Chapters</h2>
-        <div className="chap-grid">
-          {CHAPTERS.map(c => (
-            <Link key={c.slug} className="pcard" href={`/qa/${c.slug}/`}>
-              <b>{c.num === 0 ? 'Module 0' : `Chapter ${c.num}`}: {c.title}</b>
-              <span>Concepts, worked examples, 30 practice questions{c.real.length ? `, ${c.real.length} actual CAT questions` : ''}</span>
-            </Link>
-          ))}
-        </div>
-        <p className="note">More chapters are on the way. Meanwhile, practise the QA section of any past paper: {PAPERS.filter(p => !p.note).map((p, i) => <span key={p.id}>{i ? ', ' : ''}<Link href={`/papers/${p.id}/#qa`}>{shortTitle(p)} QA</Link></span>)}.</p>
+        {QA_MODULES.map((name, mi) => {
+          const list = CHAPTERS.filter(c => QA_SYLLABUS.find(s => s.slug === c.slug)?.module === mi);
+          return list.length ? (
+            <div key={name}>
+              <h3>{name}</h3>
+              <div className="chap-grid">
+                {list.map(c => (
+                  <Link key={c.slug} className="pcard" href={`/qa/${c.slug}/`}>
+                    <b>{c.num === 0 ? 'Module 0' : `Chapter ${c.num}`}: {c.title}</b>
+                    <span>Concepts, worked examples, practice{c.real.length ? `, ${c.real.length} actual CAT questions` : ''}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : null;
+        })}
+        <p className="note">Then test yourself on the QA section of any past paper: {PAPERS.map((p, i) => <span key={p.id}>{i ? ', ' : ''}<Link href={`/papers/${p.id}/#qa`}>{shortTitle(p)} QA</Link></span>)}.</p>
       </section>
 
       <article className="card qa-body">

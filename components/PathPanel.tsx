@@ -140,11 +140,20 @@ export function Mastery() {
   const p = useProgress();
   const st = p ? topicStats(p) : {};
   const total = Object.values(st).reduce((n, s) => n + s.n, 0);
+  const [all, setAll] = useState(false);
+  // practised topics first (weakest first), then the rest in course order
+  const ranked = [...TOPIC_LIST].sort((x, y) => {
+    const a = st[x.id]?.acc, b = st[y.id]?.acc;
+    if (a === undefined || a === null) return b === undefined || b === null ? 0 : 1;
+    if (b === undefined || b === null) return -1;
+    return a - b;
+  });
+  const shown = all ? ranked : ranked.slice(0, 8);
   return (
     <section className="card">
       <div className="chead"><div><h2>Topic mastery</h2><p>Accuracy on every question you&apos;ve answered, in mocks and in practice{total ? ` (${total} so far)` : ''}.</p></div></div>
       <div className="mastery">
-        {TOPIC_LIST.map(t => {
+        {shown.map(t => {
           const s = st[t.id];
           const acc = s?.acc ?? null;
           const col = acc === null ? 'var(--muted)' : acc >= 0.7 ? 'var(--ok)' : acc >= 0.5 ? 'var(--warn)' : 'var(--bad)';
@@ -159,6 +168,11 @@ export function Mastery() {
           );
         })}
       </div>
+      {ranked.length > 8 && (
+        <button type="button" className="btn ghost" style={{ marginTop: 10 }} onClick={() => setAll(v => !v)}>
+          {all ? 'Show fewer' : `Show all ${ranked.length} topics`}
+        </button>
+      )}
     </section>
   );
 }
