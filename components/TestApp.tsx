@@ -18,7 +18,7 @@ const SEC_KEYS = ['varc', 'dilr', 'qa'];
 const storeKey = (id: string, a: { only?: number }) => (a.only !== undefined ? `${id}:s${a.only}` : id);
 
 type View = 'start' | 'exam' | 'results';
-type Modal = { title: string; body: string; ok?: () => void; alertOnly?: boolean } | null;
+type Modal = { title: string; body: string; ok?: () => void; alertOnly?: boolean; okLabel?: string; cancelLabel?: string } | null;
 
 // passages and stems are stored as light HTML, with blank lines between paragraphs
 const para = (h: string | undefined) =>
@@ -145,7 +145,7 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
     const cur = QS.find(q => q.sec === nxt)!.n - 1;
     const x: Attempt = { ...a, done, sec: nxt, cur, status: a.status[QS[cur].n] ? a.status : { ...a.status, [QS[cur].n]: 'na' } };
     setS(x);
-    if (timeUp) setModal({ title: 'Time up', body: `Moving on to ${P!.sections[nxt].name}.`, alertOnly: true });
+    if (timeUp) setModal({ title: 'Time up', body: `Moving on to ${P!.sections[nxt].name}.`, alertOnly: true, okLabel: 'Continue' });
   }, [QS, P, finish]);
 
   // ---------- timer
@@ -228,8 +228,8 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
             <h2>{modal.title}</h2>
             <p style={{ margin: '0 0 16px' }}>{modal.body}</p>
             <div className="row" style={{ justifyContent: 'flex-end' }}>
-              {!modal.alertOnly && <button className="btn" onClick={() => setModal(null)}>Cancel</button>}
-              <button className="btn primary" onClick={() => { const ok = modal.ok; setModal(null); ok?.(); }}>OK</button>
+              {!modal.alertOnly && <button className="btn" onClick={() => setModal(null)}>{modal.cancelLabel || 'Cancel'}</button>}
+              <button className="btn primary" onClick={() => { const ok = modal.ok; setModal(null); ok?.(); }}>{modal.okLabel || 'OK'}</button>
             </div>
           </div>
         </div>
@@ -277,6 +277,14 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
             </div>
           )}
         </div>
+        <div className="row startrow">
+          <button className="btn primary big" disabled={!P} onClick={() => startExam(fresh(mode, pick))}>
+            {!P ? 'Loading paper…' : isSec ? `Start ${P.sections[pick].short} section · ${summary.sections[pick].mins} min` : mode === 'exam' ? `Start full exam · ${summary.sections.reduce((t, x) => t + x.mins, 0)} min` : 'Start practice'}
+          </button>
+          {cur && !cur.finished && <button className="btn" onClick={() => startExam(cur)}>Resume saved attempt</button>}
+          {cur?.finished && <button className="btn" onClick={() => { setS(cur); setView('results'); }}>View last result</button>}
+        </div>
+        {cur && !cur.finished && <p className="resume">You have an unfinished {isSec ? 'section' : cur.mode} attempt ({n} answered). Starting again will discard it.</p>}
         <div className="card">
           <h2>Marking</h2>
           <ul>
@@ -286,15 +294,7 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
             <li>Unanswered: 0</li>
           </ul>
         </div>
-        <div className="row">
-          <button className="btn primary" disabled={!P} onClick={() => startExam(fresh(mode, pick))}>
-            {!P ? 'Loading paper…' : isSec ? `Start ${P.sections[pick].short} section` : 'Start test'}
-          </button>
-          {cur && !cur.finished && <button className="btn" onClick={() => startExam(cur)}>Resume saved attempt</button>}
-          {cur?.finished && <button className="btn" onClick={() => { setS(cur); setView('results'); }}>View last result</button>}
-        </div>
-        {cur && !cur.finished && <p className="resume">You have an unfinished {isSec ? 'section' : cur.mode} attempt ({n} answered). Starting again will discard it.</p>}
-        {children}
+{children}
         {overlays}
       </main>
     );
@@ -461,6 +461,8 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
       title: last ? 'Submit the test?' : `Submit ${P.sections[cq.sec].short}?`,
       body: `You've answered ${ans} of ${l.length}. ${last ? 'Your score will be shown next.' : "You won't be able to come back to this section."}`,
       ok: () => sRef.current && endSection(sRef.current, false),
+      okLabel: last ? 'Submit test' : `Submit ${P.sections[cq.sec].short}`,
+      cancelLabel: 'Keep working',
     });
   };
 

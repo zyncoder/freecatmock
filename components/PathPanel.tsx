@@ -221,7 +221,7 @@ export function DailyCard() {
       <div className="chead"><div><h2>Question of the day</h2><p>One actual CAT question a day. Takes 2 minutes.</p></div></div>
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <div className="streak"><b>{streak}</b><span>day streak</span></div>
-        <Link className={`btn ${doneToday ? '' : 'primary'}`} href="/daily/">{doneToday ? 'Done today · see it' : "Answer today's question"}</Link>
+        <Link className="btn" href="/daily/">{doneToday ? 'Done today · see it' : "Answer today's question"}</Link>
       </div>
     </section>
   );

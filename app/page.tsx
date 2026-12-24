@@ -41,7 +41,7 @@ export default function Home() {
             Get your sectional score, a full answer review and an estimated percentile. Free, no login.
           </p>
         </div>
-        <Link className="btn primary" href="#papers">Choose a paper</Link>
+        <Link className="btn" href="#papers">Choose a paper</Link>
       </div>
 
       <div className="grid g-main" style={{ marginBottom: 12 }}>

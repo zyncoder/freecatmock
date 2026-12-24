@@ -487,3 +487,6 @@ body.exam-on .sitefoot{display:none}
 .path li.ok .n::after{content:"";width:9px;height:5px;border:solid #1d5fc4;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .path li.ok b{text-decoration:line-through;text-decoration-color:#ffffff99}
 @media (max-width:520px){.path li{grid-template-columns:24px 1fr;row-gap:1px;padding:8px 12px}.path small{grid-column:2}}
+.btn.big{padding:10px 20px;font-size:14.5px}
+.startrow{margin:2px 0 14px}
+@media (max-width:700px){#exam .tabs .tab:disabled{display:none}}
