@@ -10,7 +10,13 @@ import type { Attempt } from '@/lib/types';
 import { useProgress } from './useProgress';
 
 type Step = 'goal' | 'baseline' | 'learn' | 'practise' | 'retest';
-const STEPS: [Step, string][] = [['goal', 'Set a goal'], ['baseline', 'Baseline mock'], ['learn', 'Learn'], ['practise', 'Practise'], ['retest', 'Test again']];
+const STEPS: [Step, string, string][] = [
+  ['goal', 'Set a goal', 'Pick a target percentile'],
+  ['baseline', 'Baseline mock', 'One full paper, timed'],
+  ['learn', 'Learn', 'Lessons for weak topics'],
+  ['practise', 'Practise', 'Topic questions with checks'],
+  ['retest', 'Test again', 'A section or a full mock'],
+];
 type Next = { step: Step; title: string; why: string; cta: { href: string; label: string }; alt?: { href: string; label: string } };
 
 const official = PAPERS;
@@ -98,9 +104,15 @@ export function NextUp() {
         <Link className="btn" href={n.cta.href}>{n.cta.label}</Link>
         {n.alt && <Link className="btn ghost" href={n.alt.href}>{n.alt.label}</Link>}
       </div>
-      <div className="steps" aria-label={`Study path: step ${idx + 1} of ${STEPS.length}`}>
-        {STEPS.map(([k, l], i) => <span key={k} className={i === idx ? 'on' : i < idx ? 'ok' : ''}>{l}</span>)}
-      </div>
+      <ol className="path" aria-label={`Study path: step ${idx + 1} of ${STEPS.length}`}>
+        {STEPS.map(([k, l, d], i) => (
+          <li key={k} className={i === idx ? 'on' : i < idx ? 'ok' : ''} aria-current={i === idx ? 'step' : undefined}>
+            <span className="n" aria-hidden="true">{i < idx ? '' : i + 1}</span>
+            <b>{l}</b>
+            <small>{d}</small>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
