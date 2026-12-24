@@ -37,7 +37,7 @@ export default function QaNodes({ nodes }: { nodes: QNode[] }) {
       case 'box':
         out.push(
           <aside key={i} className={`qbox qbox-${n.kind}`}>
-            {n.title && (n.example ? <h4 className="qex">{n.title}</h4> : <div className="qbox-t">{n.title}</div>)}
+            {n.title && (n.example ? <h3 className="qex">{n.title}</h3> : <div className="qbox-t">{n.title}</div>)}
             <QaNodes nodes={n.children} />
           </aside>,
         );

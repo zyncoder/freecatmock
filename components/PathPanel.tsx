@@ -87,19 +87,18 @@ function nextStep(p: Progress, atts: { p: PaperMeta; a: Attempt | null }[]): Nex
 export function NextUp() {
   const p = useProgress();
   const atts = useAttempts();
-  if (!p || !atts.length) return <section className="card nextup" style={{ minHeight: 230 }}><div className="kicker">Next up</div></section>;
+  if (!p || !atts.length) return <section className="card nextup" style={{ minHeight: 230 }} aria-label="Next up" />;
   const n = nextStep(p, atts);
   const idx = STEPS.findIndex(s => s[0] === n.step);
   return (
-    <section className="card nextup" aria-live="polite">
-      <div className="kicker">Next up · step {idx + 1} of {STEPS.length}</div>
-      <div className="ttl">{n.title}</div>
+    <section className="card nextup" aria-live="polite" aria-label="Next up">
+      <h2 className="ttl">{n.title}</h2>
       <p className="why">{n.why}</p>
       <div className="row">
         <Link className="btn" href={n.cta.href}>{n.cta.label}</Link>
         {n.alt && <Link className="btn ghost" href={n.alt.href}>{n.alt.label}</Link>}
       </div>
-      <div className="steps">
+      <div className="steps" aria-label={`Study path: step ${idx + 1} of ${STEPS.length}`}>
         {STEPS.map(([k, l], i) => <span key={k} className={i === idx ? 'on' : i < idx ? 'ok' : ''}>{l}</span>)}
       </div>
     </section>

@@ -61,7 +61,7 @@ export default function Home() {
           <div className="chead"><div><h2>Prep modules</h2><p>Learn the method, then practise on real CAT questions.</p></div></div>
           <div style={{ overflowX: 'auto' }}>
             <table className="mtbl">
-              <thead><tr><th>Module</th><th>Inside</th><th className="hide-sm">Practice</th><th aria-label="Open" /></tr></thead>
+              <thead><tr><th>Module</th><th>Inside</th><th className="hide-sm">Practice</th><th><span className="sr-only">Open</span></th></tr></thead>
               <tbody>
                 {modules.map(m => (
                   <tr key={m.href}>
