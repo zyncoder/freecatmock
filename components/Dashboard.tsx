@@ -52,12 +52,12 @@ export default function Dashboard({ middle }: { middle?: React.ReactNode }) {
 
   return (
     <>
-      <div className="grid g-stats" style={{ marginBottom: 12 }}>
+      {(allAnswered > 0 || answered > 0) && <div className="grid g-stats" style={{ marginBottom: 12 }}>
         <Stat icon={<IconTimer />} bg="var(--lav)" v={`${done.length}`} l={`of ${PAPERS.length} mocks finished`} />
-        <Stat icon={<IconList />} bg="var(--sky)" v={allAnswered.toLocaleString('en-IN')} l="questions answered (mocks + practice)" />
+        <Stat icon={<IconList />} bg="var(--sky)" v={allAnswered.toLocaleString('en-IN')} l="questions answered" />
         <Stat icon={<IconChart />} bg="var(--mint)" v={best ? `${best.a!.score}` : '—'} l={best ? `best score · ${short(best.p)}` : 'best score'} />
         <Stat icon={<IconBook />} bg="var(--peach)" v={best ? estimatePercentile(best.p.year, best.a!.score!).label : '—'} l="best percentile (est.)" />
-      </div>
+      </div>}
 
       <div className="grid g-main" style={{ marginBottom: 12 }}>
         <section className="card fillcol">
