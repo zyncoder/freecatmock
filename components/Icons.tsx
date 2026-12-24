@@ -13,6 +13,8 @@ export const IconSun = () => <S><circle cx="12" cy="12" r="4" /><path d="M12 2.5
 export const IconMoon = () => <S><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z" /></S>;
 export const IconMenu = () => <S><path d="M4 7h16M4 12h16M4 17h16" /></S>;
 export const IconBack = () => <S size={16}><path d="M15 5 8 12l7 7" /></S>;
+export const IconNext = () => <S size={16}><path d="M9 5l7 7-7 7" /></S>;
+export const IconCheck = () => <S size={16}><path d="M5 12.5l4.5 4.5L19 7.5" /></S>;
 export const IconArrow = ({ size = 16 }: { size?: number }) => <S size={size}><path d="M7 17 17 7M9 7h8v8" /></S>;
 export const IconCalendar = ({ size = 16 }: { size?: number }) => <S size={size}><rect x="4" y="5" width="16" height="15" rx="2.5" /><path d="M8 3v4M16 3v4M4 10h16" /></S>;
 export const IconClock = ({ size = 16 }: { size?: number }) => <S size={size}><circle cx="12" cy="12" r="8" /><path d="M12 8v4l2.5 1.5" /></S>;

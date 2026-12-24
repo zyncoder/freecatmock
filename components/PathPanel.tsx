@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { IconNext } from './Icons';
 import { useEffect, useState } from 'react';
 import { PAPERS, type PaperMeta } from '@/lib/papers';
 import { loadAttempt } from '@/lib/storage';
@@ -201,7 +202,7 @@ export function Activity() {
       <div className="chead"><div><h2>Keep going</h2><p>Pick up where you left off.</p></div></div>
       {last ? (
         <Link className="cont" href={last.path}>
-          <span><small>Last opened</small><b>{last.title}</b></span><span className="round" aria-hidden="true">→</span>
+          <span><small>Last opened</small><b>{last.title}</b></span><span className="round" aria-hidden="true"><IconNext /></span>
         </Link>
       ) : <p className="note">Your last lesson or mock will appear here.</p>}
       <div className="mtext"><span>Questions answered, last 4 weeks</span><span>{week} this week{streak > 1 ? ` · ${streak}-day streak` : ''}</span></div>

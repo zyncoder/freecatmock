@@ -1,4 +1,5 @@
 'use client';
+import { IconCheck } from './Icons';
 import { useEffect } from 'react';
 import { setLessonDone, topicStats, visit } from '@/lib/progress';
 import type { TopicId } from '@/lib/topics';
@@ -23,7 +24,7 @@ export default function LessonHeader({ path, title, topic, mins, practice }: { p
       </div>
       <div className="lstat"><span className="lk">Time</span><b><IconClock size={15} /> about {mins} min</b>{practice && <span className="note">{practice}</span>}</div>
       <button type="button" className={`btn ${done ? 'done' : ''}`} aria-pressed={done} onClick={() => setLessonDone(path, !done)}>
-        {done ? '✓ Done' : 'Mark as done'}
+        {done ? <><IconCheck />Done</> : 'Mark as done'}
       </button>
     </div>
   );

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { IconBack, IconNext } from './Icons';
 import { PAPERS } from '@/lib/papers';
 import AdSlot from './AdSlot';
 
@@ -21,8 +22,8 @@ export default function LessonFooter({ prev, next, section, hub }: {
         </div>
       </div>
       <div className="lnav">
-        {prev && <Link className="btn" href={prev.href}>← {prev.title}</Link>}
-        {next && <Link className="btn dark" href={next.href}>Next: {next.title} →</Link>}
+        {prev && <Link className="btn" href={prev.href}><IconBack />{prev.title}</Link>}
+        {next && <Link className="btn dark" href={next.href}>Next: {next.title}<IconNext /></Link>}
         <Link className="btn ghost" href={hub.href}>{hub.title}</Link>
       </div>
     </section>
