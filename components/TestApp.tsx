@@ -8,6 +8,7 @@ import { grade, points, type Grade } from '@/lib/scoring';
 import PercentileCard from './PercentileCard';
 import ShareResult from './ShareResult';
 import AdSlot from './AdSlot';
+import { IconBack } from './Icons';
 import PaperTabs from './PaperTabs';
 import { qid, topicById, topicOf, TOPIC_LIST, type TopicId } from '@/lib/topics';
 import { loadProgress, recordAnswers, visit as visitPage } from '@/lib/progress';
@@ -466,7 +467,7 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
   return (
     <section id="exam">
       <div className="top">
-        <Link className="btn ghost" id="home" href="/" title="All papers">←</Link>
+        <Link className="btn ghost" id="home" href="/" title="All papers" aria-label="Leave test: all papers"><IconBack /></Link>
         <span className="title">{P.title}</span>
         <div className="tabs">
           {P.sections.map((x, i) => (

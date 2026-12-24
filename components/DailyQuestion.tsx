@@ -46,6 +46,7 @@ export default function DailyQuestion() {
       {item && (
         <>
           <div className="card">
+          <h2 className="sr-only">Today&apos;s question</h2>
           <QuestionCard
             q={item.q} id={item.id} topic={item.topic} alt={`${item.title} figure`}
             heading={<>Today: {topicById(item.topic).label}</>}
