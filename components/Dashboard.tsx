@@ -53,10 +53,10 @@ export default function Dashboard({ middle }: { middle?: React.ReactNode }) {
   return (
     <>
       {(allAnswered > 0 || answered > 0) && <div className="grid g-stats" style={{ marginBottom: 12 }}>
-        <Stat icon={<IconTimer />} bg="var(--lav)" v={`${done.length}`} l={`of ${PAPERS.length} mocks finished`} />
-        <Stat icon={<IconList />} bg="var(--sky)" v={allAnswered.toLocaleString('en-IN')} l="questions answered" />
-        <Stat icon={<IconChart />} bg="var(--mint)" v={best ? `${best.a!.score}` : '—'} l={best ? `best score · ${short(best.p)}` : 'best score'} />
-        <Stat icon={<IconBook />} bg="var(--peach)" v={best ? estimatePercentile(best.p.year, best.a!.score!).label : '—'} l="best percentile (est.)" />
+        <Stat icon={<IconTimer />} v={`${done.length}`} l={`of ${PAPERS.length} mocks finished`} />
+        <Stat icon={<IconList />} v={allAnswered.toLocaleString('en-IN')} l="questions answered" />
+        <Stat icon={<IconChart />} v={best ? `${best.a!.score}` : '—'} l={best ? `best score · ${short(best.p)}` : 'best score'} />
+        <Stat icon={<IconBook />} v={best ? estimatePercentile(best.p.year, best.a!.score!).label : '—'} l="best percentile (est.)" />
       </div>}
 
       <div className="grid g-main" style={{ marginBottom: 12 }}>
@@ -116,7 +116,7 @@ export default function Dashboard({ middle }: { middle?: React.ReactNode }) {
           {rows.map(r => {
             const s = state(r);
             return (
-              <article className="tile" key={r.p.id}>
+              <article className={`tile ${s}`} key={r.p.id}>
                 <span className={`pill ${s}`}>{s === 'done' ? `Last score ${r.a!.score} / ${r.max}` : s === 'prog' ? `In progress · ${r.a!.mode}` : `${r.p.total} questions`}</span>
                 <h3>{r.p.title}</h3>
                 <div className="meta">
@@ -141,10 +141,10 @@ export default function Dashboard({ middle }: { middle?: React.ReactNode }) {
   );
 }
 
-function Stat({ icon, bg, v, l }: { icon: React.ReactNode; bg: string; v: string; l: string }) {
+function Stat({ icon, v, l }: { icon: React.ReactNode; v: string; l: string }) {
   return (
     <div className="card stat">
-      <div className="ic" style={{ background: bg }}>{icon}</div>
+      <div className="ic" aria-hidden="true">{icon}</div>
       <div><div className="v">{v}</div><div className="l">{l}</div></div>
     </div>
   );

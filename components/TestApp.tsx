@@ -8,7 +8,7 @@ import { grade, points, type Grade } from '@/lib/scoring';
 import PercentileCard from './PercentileCard';
 import ShareResult from './ShareResult';
 import AdSlot from './AdSlot';
-import { IconBack } from './Icons';
+import { IconBack, IconNext } from './Icons';
 import PaperTabs from './PaperTabs';
 import { qid, topicById, topicOf, TOPIC_LIST, type TopicId } from '@/lib/topics';
 import { loadProgress, recordAnswers, visit as visitPage } from '@/lib/progress';
@@ -342,7 +342,7 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
                   <td>{t.label}<br /><span className="note">{t.sec}</span></td>
                   <td>{ok}</td><td>{bad}</td><td>{skip}</td>
                   <td><b style={{ color: acc === null ? 'var(--muted)' : acc >= 0.7 ? 'var(--ok)' : acc >= 0.5 ? 'var(--warn)' : 'var(--bad)' }}>{acc === null ? '—' : `${Math.round(acc * 100)}%`}</b></td>
-                  <td><Link href={t.href}>{t.lesson} →</Link></td>
+                  <td><Link href={t.href}>{t.lesson}</Link></td>
                 </tr>
               ))}
             </tbody>
@@ -537,11 +537,11 @@ export default function TestApp({ meta, summary, children }: { meta: PaperMeta; 
         </aside>
       </div>
       <div className="bottom">
-        <button className="btn" disabled={idx === 0 && (S.mode === 'exam' || cq.sec === 0)} onClick={() => setS(step(S, -1))}>← Previous</button>
+        <button className="btn" disabled={idx === 0 && (S.mode === 'exam' || cq.sec === 0)} onClick={() => setS(step(S, -1))}><IconBack />Previous</button>
         <button className="btn" onClick={() => setResp(undefined)}>Clear response</button>
         <span className="sp" />
         <button className="btn" onClick={mark}>Mark for review &amp; next</button>
-        <button className="btn primary" onClick={next}>{idx === list.length - 1 ? 'Save' : 'Save & next →'}</button>
+        <button className="btn primary" onClick={next}>{idx === list.length - 1 ? 'Save' : <>Save &amp; next<IconNext /></>}</button>
       </div>
       {overlays}
     </section>
